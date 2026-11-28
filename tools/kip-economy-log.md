@@ -15,3 +15,7 @@ Tool: `python3 tools/kip-economy.py [config.json]` (40 seeds, median per profile
 r1 for all profiles: careful ch1d3 / 5 / 27, casual ch2d1 / 5 / 35, sloppy ch2d2 / 4 / 46.
 In game: `DAYR=[0,20,50,90]` in endDay (pays only the stars gained above the best so far) and endlessEnd.
 Status: in preview.html, waiting for Paul's OK before the demo (index.html) gets it.
+
+## 2026-11-28: kiosk-sized days + recipe shop (Paul's request)
+Chapters 2-7 now 10-20 cups a day (base 10/11/12/13/14/16, +2 per day); Endless 12 rising to 20. New money sink: recipes Babycino $400, Macchiato $600, Hot Chocolate $800.
+Sim (recipes not modelled): casual ch2d1 / 6 levels / 26 Endless days (was ch2d1 / 5 / 35). Still inside the goal; the $1,800 of recipes pulls it back towards 5 levels.

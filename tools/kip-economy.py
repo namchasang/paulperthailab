@@ -20,7 +20,7 @@ CFG = dict(
   endless_day=[0,20,50,90],   # paid every endless day by day stars
   task_per_day=40,           # average daily-task money per game day
 )
-CH = [('rott',5,0),('frem',5,0),('cott',6,0),('sperth',7,0),('cbd',8,.2),('nbridge',8,.25),('vicpark',9,.3)]
+CH = [('rott',5,0),('frem',10,0),('cott',11,0),('sperth',12,0),('cbd',13,.2),('nbridge',14,.25),('vicpark',16,.3)]
 TIPX = {'frem':(3,2.0),'cott':(2,1.5)}   # (customers affected, tip multiplier)
 PRICE = {'flatwhite':5.2,'latte':5.2,'cappuccino':5.2,'longblack':4.8,'mocha':5.8,'espresso':4.0}
 PROFILES = {  # chance of a correct serve, star split of correct serves, walk-out chance
@@ -61,7 +61,7 @@ def run(cfg, prof, endless_days=60, seed=1):
   for ci,(cid,base,extra) in enumerate(CH):
     for k in range(3):
       day_no += 1
-      g, ds = day(base+k, extra, TIPX.get(cid))
+      g, ds = day(base+(k if cid=='rott' else 2*k), extra, TIPX.get(cid))
       coins += g + cfg['day_reward'][ds] + cfg['task_per_day']
       if k == 2: coins += cfg['chapter_reward']
       buy(f'ch{ci+1}d{k+1}')
@@ -69,7 +69,7 @@ def run(cfg, prof, endless_days=60, seed=1):
   # endless
   done_day = None
   for d in range(1, endless_days+1):
-    n = min(12, 8+d//3); tipx = min(2, 1+d*.05)
+    n = min(20, 12+d//3); tipx = min(2, 1+d*.05)
     g, ds = day(n, min(.4,.2+d*.01), endless_x=tipx, regs=.4)
     coins += g + cfg['endless_day'][ds] + cfg['task_per_day']
     buy(f'e{d}')
