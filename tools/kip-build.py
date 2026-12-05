@@ -62,6 +62,10 @@ def main():
         open(path, 'w', encoding='utf8').write(html)
         stamp[name] = sha(html)
         print(f'built {name}  ({o["tag"]}, {len(html)//1024} KB)')
+    # the extra radio stations load the shared Quokka Cafe Radio engine from next to the game
+    import shutil
+    shutil.copyfile(os.path.join(ROOT, 'radio.js'), os.path.join(DIR, 'radio.js'))
+    print('copied radio.js')
     stamp['src'] = sha(src)
     json.dump(stamp, open(STAMP, 'w'), indent=1)
 

@@ -1656,7 +1656,16 @@ const STN={
  bossa:{n:'Bossa Lo-fi',list:BOSSA,compile:bnCompile,play:bnPlay,d:{en:'Nylon guitar, soft clave and flute. New tracks for Kip\'s café.',th:'กีตาร์คลาสสิกจังหวะบอสซ่ากับฟลุต แต่งใหม่สำหรับร้าน Kip'}},
  beats:{n:'Lo-fi Beats',list:HOP,compile:hpCompile,play:hpPlay,d:{en:'Jazzy chords and boom-bap drums from the Quokka Cafe radio.',th:'คอร์ดแจ๊สกับกลองบูมแบป จากวิทยุใน Quokka Cafe'}},
  lofi:{n:'Island Lo-fi',list:LOFI.filter(t=>t.set==='study'),compile:lfCompile,play:lfPlay,d:{en:'Warm e-piano tracks from the Quokka Cafe radio.',th:'เปียโนไฟฟ้าอุ่นๆ จากวิทยุใน Quokka Cafe'}}};
-if(!STN[KR.st]&&KR.st!=='off')KR.st='bossa';
+/* more stations from the full Quokka Cafe Radio (radio.js, loaded only when picked) */
+const QST={'q:seaside':{id:'seaside',n:'Seaside Piano',d:{en:'Gentle piano and soft waves, like a slow morning on the jetty.',th:'เปียโนนุ่ม ๆ กับเสียงคลื่น เหมือนเช้าวันสบาย ๆ ที่ท่าเรือ'}},
+ 'q:crystal':{id:'crystal',n:'Crystal Harbour',d:{en:'Harp, flute and strings in the style of classic 90s RPGs.',th:'ฮาร์ป ฟลุต และเครื่องสาย แนวเกม RPG ยุค 90'}},
+ 'q:breeze':{id:'breeze',n:'Asian Breeze',d:{en:'Koto-like plucks over a calm pad.',th:'เสียงดีดคล้ายพิณญี่ปุ่นบนพื้นเสียงสงบ ๆ'}},
+ 'q:sleep':{id:'sleep',n:'Sleep Lo-fi',d:{en:'Slow, soft tracks with the sea or rain underneath. Good for night shifts.',th:'เพลงช้า ๆ นุ่ม ๆ มีเสียงทะเลหรือฝนคลอ เหมาะกับกะดึก'}}};
+const isQ=k=>!!QST[k];
+function loadQCR(cb){if(window.QCR)return cb();if(loadQCR.p)return loadQCR.p.push(cb);loadQCR.p=[cb];const sc=document.createElement('script');sc.src='radio.js';sc.onload=()=>{const l=loadQCR.p;loadQCR.p=null;l.forEach(f=>f())};sc.onerror=()=>{loadQCR.p=null;toast('Radio could not load',true)};document.head.appendChild(sc)}
+function qPlay(){if(!isQ(KR.st))return;loadQCR(()=>{if(!isQ(KR.st))return;QCR.onTrack=()=>{renderRadio();const t=QCR.track();if(t&&$('#ovTitle').hidden)toast('♪ '+t.t)};QCR.play(QST[KR.st].id);QCR.vol(KR.vol);renderRadio()})}
+function qOff(){if(window.QCR&&QCR.st!=='off')QCR.off()}
+if(!STN[KR.st]&&!isQ(KR.st)&&KR.st!=='off')KR.st='bossa';
 KR.trk=STN[KR.st]?Math.floor(Math.random()*STN[KR.st].list.length):0;
 function kStart(i){const T=STN[KR.st];if(!T||!AC)return;const Lst=T.list;KR.trk=((i%Lst.length)+Lst.length)%Lst.length;
  if(KR.bus){const ob=KR.bus;ob.gain.setTargetAtTime(0,AC.currentTime,.25);setTimeout(()=>{try{ob.disconnect()}catch(e){}},2500)}
@@ -1666,13 +1675,13 @@ function kTick(){if(!AC||!STN[KR.st])return;if(!KR.cr){kStart(KR.trk);return}con
  while(KR.i<C.ev.length){const e=C.ev[KR.i];const t=KR.t0+e.b*spb;if(t>win)break;KR.i++;if(t<AC.currentTime-.05&&e.k!=='bed')continue;T.play(T.list[KR.trk],e,Math.max(t,AC.currentTime),spb)}
  if(KR.i>=C.ev.length&&AC.currentTime>KR.t0+C.beats*spb+1.2)kStart(KR.trk+1)}
 function radioLevel(){if(KR.root)KR.root.gain.setTargetAtTime(STN[KR.st]?KR.vol:0,AC.currentTime,.15);soundIcon()}
-function startMusic(){if(!AC)return;radioLevel();if(!KR.timer)KR.timer=setInterval(kTick,120)}
-function setStation(st){KR.st=st;store.set('kip.station',st);if(KR.bus){KR.bus.gain.setTargetAtTime(0,AC?AC.currentTime:0,.2)}KR.cr=null;if(STN[st])KR.trk=Math.floor(Math.random()*STN[st].list.length);if(AC){radioLevel();if(STN[st])kStart(KR.trk)}renderRadio();soundIcon()}
-function soundIcon(){const on=!!STN[KR.st];$('#icoSnd').innerHTML=on?'<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>':'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/>'}
+function startMusic(){if(!AC)return;radioLevel();if(!KR.timer)KR.timer=setInterval(kTick,120);if(isQ(KR.st)&&(!window.QCR||QCR.st==='off'))qPlay()}
+function setStation(st){const was=KR.st;KR.st=st;store.set('kip.station',st);if(isQ(was)&&!isQ(st))qOff();if(isQ(st))qPlay();if(KR.bus){KR.bus.gain.setTargetAtTime(0,AC?AC.currentTime:0,.2)}KR.cr=null;if(STN[st])KR.trk=Math.floor(Math.random()*STN[st].list.length);if(AC){radioLevel();if(STN[st])kStart(KR.trk)}renderRadio();soundIcon()}
+function soundIcon(){const on=!!STN[KR.st]||isQ(KR.st);$('#icoSnd').innerHTML=on?'<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>':'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/>'}
 function renderRadio(){const L=T();const box=$('#rdSt');if(!box)return;$('#rdEyebrow').textContent=L.rd.eyebrow;$('#rdTitle').textContent=L.rd.title;
- const tr=STN[KR.st]&&STN[KR.st].list[KR.trk];$('#rdNow').innerHTML=tr?`<span>${L.rd.now}</span><b>${tr.t}</b><small>${STN[KR.st].n} · ${KR.trk+1}/${STN[KR.st].list.length}</small>`:`<span>${L.rd.off}</span>`;
- box.innerHTML='';[...Object.keys(STN),'off'].forEach(k=>{const b=document.createElement('button');b.className='stn'+(KR.st===k?' on':'');b.innerHTML=k==='off'?`<b>${L.rd.off}</b>`:`<b>${STN[k].n}</b><small>${STN[k].d[LANG]}</small>`;b.onclick=()=>{initAudio();if(AC&&AC.state==='suspended')AC.resume();setStation(k);startMusic()};box.appendChild(b)});
- $('#rdNext').textContent=L.rd.next;$('#rdNext').disabled=!STN[KR.st];$('#rdSfx').textContent=(sfxOn?L.rd.sfxOn:L.rd.sfxOff);$('#rdClose').textContent=L.rd.close}
+ const tr=STN[KR.st]&&STN[KR.st].list[KR.trk];if(isQ(KR.st)){const q=QST[KR.st],qt=window.QCR&&QCR.track();$('#rdNow').innerHTML=`<span>${L.rd.now}</span><b>${qt?qt.t:q.n}</b><small>${q.n}${qt?` · ${QCR.trackNo()}/${QCR.count}`:''}</small>`}else $('#rdNow').innerHTML=tr?`<span>${L.rd.now}</span><b>${tr.t}</b><small>${STN[KR.st].n} · ${KR.trk+1}/${STN[KR.st].list.length}</small>`:`<span>${L.rd.off}</span>`;
+ box.innerHTML='';[...Object.keys(STN),...Object.keys(QST),'off'].forEach(k=>{const b=document.createElement('button');b.className='stn'+(KR.st===k?' on':'');const D=STN[k]||QST[k];b.innerHTML=k==='off'?`<b>${L.rd.off}</b>`:`<b>${D.n}</b><small>${D.d[LANG]}</small>`;b.onclick=()=>{initAudio();if(AC&&AC.state==='suspended')AC.resume();setStation(k);startMusic()};box.appendChild(b)});
+ $('#rdNext').textContent=L.rd.next;$('#rdNext').disabled=!(STN[KR.st]||(isQ(KR.st)&&window.QCR&&QCR.hasTracks()));$('#rdSfx').textContent=(sfxOn?L.rd.sfxOn:L.rd.sfxOff);$('#rdClose').textContent=L.rd.close}
 
 
 /* ---------- stage fx ---------- */
@@ -2160,7 +2169,7 @@ $('#bLayout').onclick=()=>setLayout(LAY==='6040'?'5050':'6040');$('#bLayout2').o
 $('#bLang').onclick=toggleLang;$('#bLang2').onclick=toggleLang;
 $('#bSound').onclick=()=>{initAudio();if(AC&&AC.state==='suspended')AC.resume();startMusic();renderRadio();$('#ovRadio').hidden=false};
 $('#rdClose').onclick=()=>{$('#ovRadio').hidden=true};
-$('#rdNext').onclick=()=>{initAudio();startMusic();if(STN[KR.st])kStart(KR.trk+1)};
+$('#rdNext').onclick=()=>{initAudio();startMusic();if(STN[KR.st])kStart(KR.trk+1);else if(isQ(KR.st)&&window.QCR)QCR.skip(1)};
 $('#rdSfx').onclick=()=>{sfxOn=!sfxOn;store.set('kip.sfx',sfxOn);if(master)master.gain.value=sfxOn?1:0;renderRadio()};
 $('#bRecipes').onclick=()=>{applyLang();sfx('tap');$('#ovBook').hidden=false};
 $('#bCloseBook').onclick=()=>{$('#ovBook').hidden=true};
