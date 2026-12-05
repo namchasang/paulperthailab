@@ -3,6 +3,8 @@
 
 Source:  kip-barista/src/game.html   (the full game; edit only this file)
 Output:  kip-barista/index.html      DEMO   (chapters 1-2, DEMO tag, buy + unlock box from src/store.json)
+The full game is not published on the site (it is sold). Paul tests it on his private Claude link,
+which is src/game.html with window.KIP_DEMO=false put in front.
          kip-barista/preview.html    FULL   (all chapters, PREVIEW tag) -> /kip-barista/preview.html
 
 The source is the same file Claude publishes as the private Claude link, so it
@@ -41,8 +43,6 @@ TAG = '''<title>Kip the Barista {label}</title>
 OUT = {
   'index.html':   dict(label='Demo', tag='DEMO', demo='true', store=True,
                        desc="Kip the Barista demo: take orders and make coffee at Kip's café on Rottnest Island."),
-  'preview.html': dict(label='Preview', tag='PREVIEW', demo='false',
-                       desc="Kip the Barista preview: the full game for testing before release."),
 }
 
 STORE = os.path.join(DIR, 'src', 'store.json')
