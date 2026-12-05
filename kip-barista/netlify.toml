@@ -1,0 +1,22 @@
+# Netlify site for Kip the Barista. In Netlify set "Base directory" to kip-barista.
+[build]
+  publish = "."
+  functions = "netlify/functions"
+  command = ""
+
+# the public site is the demo (with the unlock box); keep the full preview and the source off it
+[[redirects]]
+  from = "/preview.html"
+  to = "/"
+  status = 302
+  force = true
+[[redirects]]
+  from = "/src/*"
+  to = "/"
+  status = 302
+  force = true
+[[redirects]]
+  from = "/CLAUDE.md"
+  to = "/"
+  status = 302
+  force = true
