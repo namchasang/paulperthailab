@@ -46,7 +46,7 @@ OUT = {
 }
 
 STORE = os.path.join(DIR, 'src', 'store.json')
-ASSET_EXT = ('.mp4', '.jpg', '.png', '.js', '.webp')
+ASSET_EXT = ('.mp4', '.jpg', '.png', '.js', '.webp', '.mp3')
 
 def store_cfg():
     return json.load(open(STORE)) if os.path.exists(STORE) else {}
