@@ -36,7 +36,7 @@ button{font-family:inherit}
 header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px clamp(16px,4vw,48px);text-shadow:0 1px 6px rgba(0,0,0,.4)}
 .brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:600;font-size:18px;text-decoration:none}
 nav{display:flex;justify-content:flex-end;align-items:center;gap:12px;font-size:16px}
-nav .links{display:flex;gap:22px}nav .links a{color:#fff;text-decoration:none;font-weight:500}nav .links a:hover{color:var(--peach)}
+nav .links{display:flex;gap:22px;margin-right:10px}nav .links a{color:#fff;text-decoration:none;font-weight:500}nav .links a:hover{color:var(--peach)}
 .pill{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 15px;border-radius:999px;border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.18);color:#fff;font-size:15px;font-weight:600;cursor:pointer;text-shadow:none}
 .pill.on{background:var(--coral);border-color:var(--coral)}
 .pill.solid{background:#fff;color:var(--teal);border:0}
@@ -71,6 +71,9 @@ h1 small{font-size:.42em;color:var(--peach);vertical-align:.35em}
 .card .b{font-size:14px;line-height:1.55;color:#33424f}
 .card ul{margin:0;padding-left:18px;font-size:14px;line-height:1.55;color:#33424f}
 .help{margin:4px 0 0;font-size:13px;color:#fff;text-align:right;text-shadow:0 1px 6px rgba(0,0,0,.6)}.help a{color:var(--peach)}
+.first{display:flex;flex-direction:column;flex:1}
+.more{display:none}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
 /* radio */
 .radio{position:fixed;top:76px;right:clamp(12px,4vw,48px);z-index:5;width:min(340px,calc(100vw - 24px));padding:14px 16px;border-radius:18px;background:rgba(9,52,72,.94);color:#fff;box-shadow:0 16px 36px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:10px}
 .radio[hidden]{display:none}
@@ -105,7 +108,7 @@ aside{position:absolute;top:0;right:0;bottom:0;width:min(460px,100%);overflow-y:
 .q b{display:block;font-size:15px}.q span{display:block;margin-top:2px;font-size:13px;line-height:1.5;color:#4a5965}
 :focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 @media (max-aspect-ratio:1/1){.bg{background-image:url(img/world-tall.webp);background-position:center 30%}.spark{display:none}.scrim{background:linear-gradient(180deg,rgba(6,38,66,.55) 0%,rgba(6,38,66,0) 45%,rgba(6,38,66,.5) 100%)}}
-@media (max-width:760px){h1{font-size:64px}.hero{margin:8px auto 0;text-align:center;align-items:center}.btns{justify-content:center}nav .links{display:none}.brand span{display:none}#radioBtn span{display:none}#radioBtn{padding:0 11px}header{padding:12px}.card{flex-basis:78%}.help{text-align:center}}
+@media (max-width:760px){h1{font-size:64px}.hero{margin:8px auto 0;text-align:center;align-items:center}.btns{justify-content:center}nav .links{display:none}.brand span{display:none}#radioBtn span{display:none}#radioBtn{padding:0 11px}header{padding:12px}.card{flex-basis:78%}.help{text-align:center}.first{min-height:100vh;min-height:100svh}.more{display:grid;place-items:center;align-self:center;width:44px;height:44px;margin-bottom:14px;border-radius:50%;background:rgba(255,255,255,.85);color:var(--teal);animation:bob 1.8s ease-in-out infinite}#news{padding-top:12px}}
 @media (prefers-reduced-motion:reduce){.bg,.spark,aside{animation:none}.track{scroll-behavior:auto}}
 </style>
 </head>
@@ -114,6 +117,7 @@ aside{position:absolute;top:0;right:0;bottom:0;width:min(460px,100%);overflow-y:
 <div class="scrim" aria-hidden="true"></div>
 <span class="spark" style="left:47%;top:48%"></span><span class="spark" style="left:54%;top:45%;animation-delay:.8s"></span><span class="spark" style="left:61%;top:51%;animation-delay:1.6s"></span><span class="spark" style="left:42%;top:55%;animation-delay:2.3s"></span>
 
+<div class="first">
 <header class="layer">
 <a class="brand" href="../" aria-label="Paul Perth AI Lab home">
 <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#ff8a5c"/><path d="M11 17h16v6a7 7 0 0 1-7 7h-2a7 7 0 0 1-7-7z" fill="#fff"/><path d="M27 19h2a3 3 0 0 1 0 6h-2.5" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M16 14c-1.5-2 1.5-3 0-5M21 14c-1.5-2 1.5-3 0-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
@@ -140,6 +144,8 @@ aside{position:absolute;top:0;right:0;bottom:0;width:min(460px,100%);overflow-y:
 </main>
 
 <div class="grow"></div>
+<a class="more layer" href="#news" aria-label="Scroll to postcards"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+</div>
 
 <section id="news" class="layer" aria-labelledby="newsH">
 <div class="newshead"><h2 id="newsH" class="fred" data-th="โปสการ์ดจากเกาะ">Postcards from the island</h2>
