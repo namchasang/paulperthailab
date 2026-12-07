@@ -416,6 +416,7 @@ footer a:hover{text-decoration:underline}
           </div>
         </div>
         <div class="qr-keys" role="group" aria-label="Stations">
+          <button type="button" class="qr-key" data-st="island" data-f="94.7" aria-pressed="false"><small>94.7</small>Island Café</button>
           <button type="button" class="qr-key qr-key-yt" data-st="yt" data-f="106" aria-pressed="false"><small>PLAYLIST</small>YouTube</button>
           <button type="button" class="qr-key qr-key-yt qr-key-live" hidden data-st="live" data-f="107.5" aria-pressed="false"><small>● LIVE 24/7</small>Kip’s Café</button>
           <button type="button" class="qr-key" data-st="seaside" data-f="88.4" aria-pressed="false"><small>88.4</small>Seaside Piano</button>
@@ -449,7 +450,14 @@ footer a:hover{text-decoration:underline}
   var Q=window.QCR,keys=[].slice.call(R.querySelectorAll('.qr-key')),pow=document.getElementById('qrPower'),
       prev=document.getElementById('qrPrev'),next=document.getElementById('qrNext'),vol=document.getElementById('qrVol'),
       needle=document.getElementById('qrNeedle'),st=document.getElementById('qrSt'),tr=document.getElementById('qrTr'),eye=document.getElementById('qrEye'),
-      cover=document.getElementById('qrCover'),mode='off',last='yt',raf=0,yt=null,ytKind='',ytPlaying=false;
+      cover=document.getElementById('qrCover'),mode='off',last='island',raf=0,yt=null,ytKind='',ytPlaying=false;
+  // Island Café (94.7): 17 songs made for Kip the Barista and Quokka Cafe, played from the files in kip-barista/
+  var ISL=[{t:"Island Café Main Theme",f:"kip-barista/song-01-island-cafe-main-theme.mp3"},{t:"Busy Morning",f:"kip-barista/song-02-busy-morning.mp3"},{t:"Rush",f:"kip-barista/song-03-rush.mp3"},{t:"Mediterranean Harbour",f:"kip-barista/song-04-mediterranean-harbour.mp3"},{t:"Mediterranean Harbourside",f:"kip-barista/song-05-mediterranean-harbourside.mp3"},{t:"Campsite Serenade",f:"kip-barista/song-06-campsite-serenade.mp3"},{t:"Campsite Chill",f:"kip-barista/song-07-campsite-chill.mp3"},{t:"Campsite in Japan",f:"kip-barista/song-08-campsite-in-japan.mp3"},{t:"Sunset at the Docks",f:"kip-barista/song-09-sunset-at-the-docks.mp3"},{t:"Till We Meet Again",f:"kip-barista/song-10-till-we-meet-again.mp3"},{t:"I Miss You over Quokka Island",f:"kip-barista/song-11-i-miss-you-over-quokka-island.mp3"},{t:"Two Paths, One Dawn",f:"kip-barista/song-12-two-paths-one-dawn.mp3"},{t:"We Got Each Other Through the Darkest Day",f:"kip-barista/song-13-we-got-each-other.mp3"},{t:"Rain on the Window",f:"kip-barista/song-14-rain-on-the-window.mp3"},{t:"Late Night by the Sea",f:"kip-barista/song-15-late-night-by-the-sea.mp3"},{t:"You Are Not Here Anymore",f:"kip-barista/song-16-you-are-not-here-anymore.mp3"},{t:"Island Lullaby",f:"kip-barista/song-17-island-lullaby.mp3"}],isl={el:null,i:-1};
+  function islEl(){if(isl.el)return isl.el;var a=new Audio();a.preload='auto';a.addEventListener('ended',function(){if(mode==='island')islGo(isl.i+1);});isl.el=a;return a;}
+  function islVol(){if(isl.el)isl.el.volume=Math.min(1,vol.value/100*.6);}
+  function islGo(i){var n=ISL.length;isl.i=((i%n)+n)%n;var a=islEl();a.src=ISL[isl.i].f;islVol();var p=a.play();if(p&&p.catch)p.catch(function(){});try{localStorage.setItem('qr-song',String(isl.i));}catch(e){}label();}
+  function islStart(){if(isl.i<0){var s0=0;try{var v=localStorage.getItem('qr-song');if(v!=null)s0=(+v+1)||0;}catch(e){}islGo(s0);}else{islVol();var p=islEl().play();if(p&&p.catch)p.catch(function(){});}}
+  function islOff(){if(isl.el&&!isl.el.paused)isl.el.pause();}
   function pos(f){return ((f-87)/(108-87)*100)+'%';}
   function pad(n){return (n<10?'0':'')+n;}
   function label(){
@@ -457,6 +465,7 @@ footer a:hover{text-decoration:underline}
     keys.forEach(function(k){k.setAttribute('aria-pressed',on&&k.dataset.st===mode);});
     if(!on){prev.disabled=next.disabled=true;st.textContent='Radio off';tr.textContent='Press a station to tune in';return;}
     var k=R.querySelector('.qr-key[data-st="'+mode+'"]');needle.style.left=pos(+k.dataset.f);
+    if(mode==='island'){prev.disabled=next.disabled=false;st.textContent=k.dataset.f+' · Island Café';var it=ISL[Math.max(0,isl.i)];tr.textContent='Song '+pad(Math.max(0,isl.i)+1)+'/'+ISL.length+' · '+it.t;return;}
     if(mode==='live'){prev.disabled=next.disabled=true;st.textContent='LIVE · Quokka Cafe Radio';var lt='';try{lt=yt.getVideoData().title||'';}catch(e){}tr.textContent=lt||'Kip is running the café, live on YouTube';return;}
     if(mode==='yt'){prev.disabled=next.disabled=!yt;st.textContent='YouTube · Quokka Cafe Radio';
       var t='',n=0,i=0;try{t=yt.getVideoData().title||'';n=(yt.getPlaylist()||[]).length;i=yt.getPlaylistIndex();}catch(e){}
@@ -472,23 +481,24 @@ footer a:hover{text-decoration:underline}
   function ytPlay(kind){kind=kind||'yt';cover.hidden=true;if(yt&&ytKind===kind&&yt.playVideo){yt.playVideo();return;}
     if(yt&&yt.destroy){try{yt.destroy();}catch(e){}yt=null;ytPlaying=false;}ytKind=kind;
     var ev={onReady:function(e){e.target.setVolume(+vol.value);e.target.playVideo();label();},
-            onStateChange:function(e){ytPlaying=e.data===1;if(ytPlaying&&mode!==ytKind){Q.off();stopMeter();mode=ytKind;last=ytKind;}label();}};
+            onStateChange:function(e){ytPlaying=e.data===1;if(ytPlaying&&mode!==ytKind){Q.off();islOff();stopMeter();mode=ytKind;last=ytKind;}label();}};
     loadYT(function(){
       if(kind==='live'){var host=document.getElementById('qrYT'),f=document.createElement('iframe');f.id='qrYT';f.title='Quokka Cafe Radio live';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;
         f.src='https://www.youtube.com/embed/live_stream?channel='+encodeURIComponent(LIVE_CH)+'&enablejsapi=1&autoplay=1&playsinline=1&rel=0&origin='+encodeURIComponent(location.origin);host.replaceWith(f);yt=new YT.Player(f,{events:ev});}
       else yt=new YT.Player('qrYT',{width:'100%',height:'100%',playerVars:{listType:'playlist',list:YTLIST,playsinline:1,rel:0},events:ev});});}
   function ytPause(){if(yt&&yt.pauseVideo)yt.pauseVideo();ytPlaying=false;}
-  function tune(s){last=s;
+  function tune(s){last=s;if(s!=='island')islOff();
+    if(s==='island'){if(Q.st!=='off')Q.off();ytPause();stopMeter();mode='island';islStart();label();return;}
     if(s==='live'&&!LIVE_CH){window.open('https://www.youtube.com/@QuokkaCafeRadio/live','_blank','noopener');return;}
     if(s==='yt'||s==='live'){if(Q.st!=='off')Q.off();stopMeter();mode=s;ytPlay(s);label();return;}
     ytPause();Q.vol(vol.value/100);if(Q.play(s)){mode=s;label();if(!raf)meter();}}
   Q.onTrack=function(){if(mode!=='yt'&&mode!=='live')label();};
   keys.forEach(function(k){k.addEventListener('click',function(){tune(k.dataset.st);});});
   cover.addEventListener('click',function(){tune(last==='live'&&LIVE_CH?'live':'yt');});
-  pow.addEventListener('click',function(){if(mode==='off'){tune(last);return;}if(mode==='yt'||mode==='live')ytPause();else{Q.off();stopMeter();}mode='off';label();});
-  prev.addEventListener('click',function(){if(mode==='yt'){if(yt)yt.previousVideo();}else Q.skip(-1);});
-  next.addEventListener('click',function(){if(mode==='yt'){if(yt)yt.nextVideo();}else Q.skip(1);});
-  vol.addEventListener('input',function(){Q.vol(vol.value/100);if(yt&&yt.setVolume)yt.setVolume(+vol.value);});
+  pow.addEventListener('click',function(){if(mode==='off'){tune(last);return;}if(mode==='island')islOff();else if(mode==='yt'||mode==='live')ytPause();else{Q.off();stopMeter();}mode='off';label();});
+  prev.addEventListener('click',function(){if(mode==='island'){islGo(isl.i-1);return;}if(mode==='yt'){if(yt)yt.previousVideo();}else Q.skip(-1);});
+  next.addEventListener('click',function(){if(mode==='island'){islGo(isl.i+1);return;}if(mode==='yt'){if(yt)yt.nextVideo();}else Q.skip(1);});
+  vol.addEventListener('input',function(){Q.vol(vol.value/100);islVol();if(yt&&yt.setVolume)yt.setVolume(+vol.value);});
   label();
 })();
 </script>
