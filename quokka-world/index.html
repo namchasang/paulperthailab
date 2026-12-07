@@ -43,17 +43,17 @@ nav .links{display:flex;gap:22px;margin-right:10px}nav .links a{color:#fff;text-
 .lang{display:flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.5)}
 .lang button{min-width:44px;min-height:36px;border:0;border-radius:999px;font-weight:600;font-size:14px;cursor:pointer;background:transparent;color:#fff}
 .lang button[aria-pressed=true]{background:#fff;color:var(--teal)}
-.hero{margin:2vh 0 0 clamp(16px,6vw,96px);max-width:480px;display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:0 16px}
+.hero{margin:2vh 0 0 clamp(16px,6vw,96px);max-width:640px;display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:0 16px}
 .tag{padding:5px 14px;border-radius:999px;background:var(--coral);color:#fff;font-size:13px;font-weight:600;letter-spacing:1.5px}
-h1{margin:0;font-weight:700;font-size:92px;line-height:.88;color:#fff;text-shadow:0 5px 0 var(--teal),0 12px 24px rgba(0,0,0,.35)}
-h1 small{font-size:.42em;color:var(--peach);vertical-align:.35em}
-.lead{margin:0;font-size:19px;line-height:1.5;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+h1{margin:0;font-weight:700;font-size:clamp(44px,14vw,92px);line-height:.95;display:flex;flex-direction:column;align-items:inherit;color:#fff;text-shadow:0 5px 0 var(--teal),0 12px 24px rgba(0,0,0,.35)}
+h1 .nw{white-space:nowrap}h1 small{font-size:.42em;color:var(--peach);margin-top:.12em}
+.lead{margin:0;max-width:480px;font-size:19px;line-height:1.5;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.5)}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 24px;border-radius:16px;text-decoration:none;transition:transform .15s}
 .btn:hover{transform:translateY(-2px)}
 .btn-play{background:var(--coral);color:#fff;font-weight:600;font-size:22px;box-shadow:0 5px 0 #c85a33,0 10px 20px rgba(0,0,0,.25)}
 .btn-white{background:#fff;color:var(--ink);font-weight:500;font-size:16px;box-shadow:0 5px 0 #c7d6dd,0 10px 20px rgba(0,0,0,.2)}
-.small{margin:0;font-size:13px;color:#d6e9f2;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.small{margin:0;max-width:480px;font-size:13px;color:#d6e9f2;text-shadow:0 1px 6px rgba(0,0,0,.5)}
 .grow{flex:1;min-height:32px}
 #news{width:min(860px,100%);margin-left:auto;padding:0 clamp(16px,4vw,48px) 22px 16px}
 .newshead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
@@ -108,7 +108,7 @@ aside{position:absolute;top:0;right:0;bottom:0;width:min(460px,100%);overflow-y:
 .q b{display:block;font-size:15px}.q span{display:block;margin-top:2px;font-size:13px;line-height:1.5;color:#4a5965}
 :focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 @media (max-aspect-ratio:1/1){.bg{background-image:url(img/world-tall.webp);background-position:center 30%}.spark{display:none}.scrim{background:linear-gradient(180deg,rgba(6,38,66,.55) 0%,rgba(6,38,66,0) 45%,rgba(6,38,66,.5) 100%)}}
-@media (max-width:760px){h1{font-size:64px}.hero{margin:8px auto 0;text-align:center;align-items:center}.btns{justify-content:center}nav .links{display:none}.brand span{display:none}#radioBtn span{display:none}#radioBtn{padding:0 11px}header{padding:12px}.card{flex-basis:78%}.help{text-align:center}.first{min-height:100vh;min-height:100svh}.more{display:grid;place-items:center;align-self:center;width:44px;height:44px;margin-bottom:14px;border-radius:50%;background:rgba(255,255,255,.85);color:var(--teal);animation:bob 1.8s ease-in-out infinite}#news{padding-top:12px}}
+@media (max-width:760px){.hero{margin:8px auto 0;text-align:center;align-items:center}.btns{justify-content:center}nav .links{display:none}.brand span{display:none}#radioBtn span{display:none}#radioBtn{padding:0 11px}header{padding:12px}.card{flex-basis:78%}.help{text-align:center}.first{min-height:100vh;min-height:100svh}.more{display:grid;place-items:center;align-self:center;width:44px;height:44px;margin-bottom:14px;border-radius:50%;background:rgba(255,255,255,.85);color:var(--teal);animation:bob 1.8s ease-in-out infinite}#news{padding-top:12px}}
 @media (prefers-reduced-motion:reduce){.bg,.spark,aside{animation:none}.track{scroll-behavior:auto}}
 </style>
 </head>
@@ -134,7 +134,7 @@ aside{position:absolute;top:0;right:0;bottom:0;width:min(460px,100%);overflow-y:
 
 <main class="layer hero">
 <span class="tag" data-th="เล่นฟรี · ช่วงเปิดทดลอง">FREE TO PLAY · SOFT OPENING</span>
-<h1 class="fred">Quokka<br>Cafe <small>&amp; friends</small></h1>
+<h1 class="fred"><span class="nw">Quokka Cafe</span><small>&amp; friends</small></h1>
 <p class="lead" data-th="เปิดคาเฟ่เล็ก ๆ ของคิปริมท่าเรือ สร้างเกาะขึ้นใหม่หลังพายุ และเป็นเพื่อนกับทุกคนที่แวะมา">Run Kip's little café by the jetty, rebuild the island after the storm, and make friends with everyone who comes ashore.</p>
 <div class="btns">
 <a class="btn btn-play fred" href="https://namchasang.github.io/quokka-cafe/"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span data-th="เล่นฟรี">Play free</span></a>
