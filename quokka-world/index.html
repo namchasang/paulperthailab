@@ -169,7 +169,7 @@ footer a{color:var(--mute);text-decoration:none}footer a:hover{color:var(--ink)}
 .also{margin-top:22px;color:var(--mute);text-align:center;font-size:15px}
 @media(max-width:1000px){.cast{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:620px){.cast{grid-template-columns:1fr 1fr}.who img{height:180px}}
-.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.cols{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:40px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
 .box h3{font-size:18px;margin-bottom:10px;display:flex;gap:10px;align-items:center}
 .box ul{margin:0;padding:0;list-style:none;color:var(--mute);font-size:14.5px}
@@ -186,6 +186,7 @@ footer a{color:var(--mute);text-decoration:none}footer a:hover{color:var(--ink)}
 .map .t{padding:14px 16px 16px}.map h3{font-size:17px}.map p{margin:4px 0 0;color:var(--mute);font-size:13.5px;line-height:1.5}
 .map.big{grid-column:span 2}.map.big img{aspect-ratio:16/8.1}
 @media(max-width:900px){.maps{grid-template-columns:1fr 1fr}}@media(max-width:560px){.maps{grid-template-columns:1fr}.map.big{grid-column:auto}}
+.bgal{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:46px}.bgal figure{margin:0;background:linear-gradient(180deg,#cfeaf2,#eef6ee);border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}.bgal img{width:100%;aspect-ratio:1;object-fit:contain;padding:10px}.bgal figcaption{background:var(--card);padding:10px 12px;font:600 14px K,sans-serif;text-align:center}@media(max-width:900px){.bgal{grid-template-columns:repeat(3,1fr)}}@media(max-width:560px){.bgal{grid-template-columns:1fr 1fr}}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
@@ -198,7 +199,6 @@ footer a{color:var(--mute);text-decoration:none}footer a:hover{color:var(--ink)}
   <div class="links">
     <a href="#game" data-th="เกมหลัก">The Game</a>
     <a href="#builder">Builder</a>
-    <a href="#maps" data-th="แผนที่">Maps</a>
     <a href="#barista">Kip the Barista</a>
     <a href="#radio" data-th="วิทยุ">Radio</a>
     <a href="#faq">FAQ</a>
@@ -273,19 +273,13 @@ footer a{color:var(--mute);text-decoration:none}footer a:hover{color:var(--ink)}
     </div>
     <div class="media reveal"><div class="shot"><img src="img/builder.webp" alt="Island Builder" loading="lazy"></div></div>
   </div>
+  <div class="bgal"><figure class="reveal"><img src="img/b-islandcottage.webp" alt="Limestone cottage" loading="lazy"><figcaption data-th="บ้านพักหินปูน">Limestone cottage</figcaption></figure><figure class="reveal"><img src="img/b-units.webp" alt="Yellow holiday units" loading="lazy"><figcaption data-th="บ้านพักสีเหลือง">Yellow holiday units</figcaption></figure><figure class="reveal"><img src="img/b-cabin.webp" alt="Holiday cabin" loading="lazy"><figcaption data-th="กระท่อมพัก">Holiday cabin</figcaption></figure><figure class="reveal"><img src="img/b-cottage.webp" alt="Cottage" loading="lazy"><figcaption data-th="กระท่อม">Cottage</figcaption></figure><figure class="reveal"><img src="img/b-lighthouse.webp" alt="Lighthouse" loading="lazy"><figcaption data-th="ประภาคาร">Lighthouse</figcaption></figure><figure class="reveal"><img src="img/b-bungalow.webp" alt="Brick bungalow" loading="lazy"><figcaption data-th="บ้านอิฐ">Brick bungalow</figcaption></figure><figure class="reveal"><img src="img/b-terrace.webp" alt="Terrace" loading="lazy"><figcaption data-th="ทาวน์เฮาส์">Terrace</figcaption></figure><figure class="reveal"><img src="img/b-cafe.webp" alt="Café" loading="lazy"><figcaption data-th="คาเฟ่">Café</figcaption></figure><figure class="reveal"><img src="img/b-kiosk.webp" alt="Kiosk" loading="lazy"><figcaption data-th="คีออส">Kiosk</figcaption></figure><figure class="reveal"><img src="img/b-pub.webp" alt="Corner pub" loading="lazy"><figcaption data-th="โรงแรมหัวมุม">Corner pub</figcaption></figure></div>
   <div class="cols">
     <div class="box reveal"><h3>🏠 <span data-th="สิ่งปลูกสร้าง">Buildings</span></h3><ul>
       <li><b data-th="บ้านบนเกาะ">Island homes</b> · <span data-th="บ้านพักหินปูน บ้านพักสีเหลือง กระท่อม ประภาคาร">limestone cottages, yellow units, cabins, a lighthouse</span></li>
       <li><b data-th="บ้าน">Houses</b> · <span data-th="บ้าน บ้านอิฐ ทาวน์เฮาส์ อพาร์ตเมนต์">house, brick bungalow, terrace, flats</span></li>
       <li><b data-th="ร้านค้า">Shops</b> · <span data-th="ร้านค้า คาเฟ่ คีออส โรงแรมหัวมุม ห้างใหญ่">shop, café, kiosk, corner pub, big store</span></li>
       <li><b data-th="ป้ายและสี">Signs and paint</b> · <span data-th="ตั้งชื่อร้านและเลือกสีผนังเองได้">name your shop and pick the wall colour</span></li></ul></div>
-    <div class="box reveal"><h3>💼 <span data-th="ธุรกิจที่มีรายได้">Businesses that pay</span></h3><ul>
-      <li><b data-th="ฟู้ดทรัค">Food truck</b><span class="price">+120/day</span></li>
-      <li><b data-th="ร้านเจลาโต้">Gelato shop</b><span class="price">+260/day</span></li>
-      <li><b>Fish &amp; chips</b><span class="price">+420/day</span></li>
-      <li><b data-th="ร้านอาหารไทย">Thai restaurant</b><span class="price">+850/day</span></li>
-      <li><b data-th="บ้านพักให้เช่า">Holiday rentals</b><span class="price">+250/day</span></li>
-      <li><b data-th="เรือประมง เรือปาร์ตี้ เฟอร์รี่">Fishing, party and charter boats</b><span class="price">+330–1,600</span></li></ul></div>
     <div class="box reveal"><h3>🌳 <span data-th="ธรรมชาติและของตกแต่ง">Nature and decor</span></h3><ul>
       <li><b data-th="ต้นไม้">Trees</b> · <span data-th="สนเกาะ ทีทรี วอตเทิล ซอลต์บุช และอื่น ๆ">island pine, tea tree, wattle, saltbush and more</span></li>
       <li><b data-th="ทาง">Paths</b> · <span data-th="ถนนบนเกาะ ทางจักรยานสีแดง ทางเท้า">island roads, red bike paths, footpaths</span></li>
@@ -303,7 +297,6 @@ footer a{color:var(--mute);text-decoration:none}footer a:hover{color:var(--ink)}
       <div class="box" style="margin-top:20px"><ul><li><b>🚂 <span data-th="รถไฟบนเกาะ">Island train</span></b> · <span data-th="วิ่งบนรางที่คุณวางใน Island Builder">runs on the rail you lay in the Island Builder</span></li><li><b>🚌 <span data-th="รถบัสรอบเกาะ">Island Loop bus</span></b> · <span data-th="ขึ้นนั่งเที่ยวรอบเกาะ Rottnest">hop on and ride round Rottnest</span></li><li><b>🚲 <span data-th="จักรยานของ Kip">Kip's bike</span></b> · <span data-th="สลับปั่นหรือเดินได้ในแตะเดียว">ride or walk with one tap</span></li><li><b>⛴️ <span data-th="เรือข้ามฟาก">Ferry</span></b> · <span data-th="เรือของกัปตัน Gus ข้ามไป Perth">Captain Gus's ferry to Perth</span></li><li><b>🚤 <span data-th="เจ็ตสกีและเรือ">Jet skis and boats</span></b> · <span data-th="ไว้แข่ง ดำน้ำ และตกปลา">for racing, diving and fishing</span></li><li><b>🚐 <span data-th="รถบ้านของ Marlo">Marlo's motorhome</span></b> · <span data-th="พาไปแคมป์ที่น้ำตก">to the waterfall camp</span></li><li><b>🏍️ <span data-th="รถ ATV">Quad bike</span></b> · <span data-th="ขับรอบแคมป์ จอดตรงไหนก็ได้">round the camp, park anywhere</span></li><li><b>🚗 <span data-th="รถบนถนน">Cars on the roads</span></b> · <span data-th="รถเก๋ง รถกระบะ ฟู้ดทรัค รถไอศกรีม ออกแบบเองทั้งหมด">hatchbacks, utes, food trucks, an ice-cream van, all original designs</span></li></ul></div></div>
   </div>
 </div></section>
-<section id="maps"><div class="wrap center"><div class="eyebrow" data-th="แผนที่">The map</div><h2 data-th="จาก Rottnest สู่ Perth">From Rottnest to Perth</h2><p class="lead" data-th="ทุกแผนที่จำลองจากสถานที่จริงรอบ Perth เริ่มที่เกาะ Rottnest แล้วนั่งเรือข้ามฟากไปเมือง">Every map is modelled on real places around Perth. It starts on Rottnest Island, then the ferry takes you to the city.</p><div class="maps"><div class="map big reveal"><img src="img/hero.webp" alt="Rottnest Island" loading="lazy"><span class="badge " data-th="เล่นฟรี">Free</span><div class="t"><h3>Rottnest Island</h3><p data-th="เกาะหลักของเกม คาเฟ่ของ Kip ท่าเรือ ประภาคาร ชายหาด ทางรถไฟ และทุกอย่างที่คุณสร้างเอง">The heart of the game: Kip's café, the jetty, the lighthouse, beaches, the railway and everything you build.</p></div></div><div class="map reveal"><img src="img/southperth.webp" alt="South Perth" loading="lazy"><span class="badge " data-th="เล่นฟรี">Free</span><div class="t"><h3>South Perth</h3><p data-th="ริมแม่น้ำ Swan มองเห็นตึกในเมืองอีกฝั่ง">On the Swan River, with the city skyline across the water.</p></div></div><div class="map reveal"><img src="img/heirisson.webp" alt="Heirisson Island" loading="lazy"><span class="badge " data-th="เล่นฟรี">Free</span><div class="t"><h3>Heirisson Island</h3><p data-th="เกาะเล็กกลางแม่น้ำ มีจิงโจ้อาศัยอยู่">A small island in the river where kangaroos live.</p></div></div><div class="map reveal"><img src="img/eq.webp" alt="Perth CBD" loading="lazy"><span class="badge " data-th="เล่นฟรี">Free</span><div class="t"><h3>Perth CBD</h3><p data-th="ตึกสูงและท่าเรือริมน้ำกลางเมือง">City towers and the waterfront quay.</p></div></div><div class="map reveal"><div class="ph">🏕️</div><span class="badge " data-th="เล่นฟรี">Free</span><div class="t"><h3>Serpentine Falls</h3><p data-th="แคมป์ริมน้ำตก ไปกับรถบ้านของ Marlo">A waterfall camp, reached in Marlo's motorhome.</p></div></div><div class="map reveal"><img src="img/freo.webp" alt="Fremantle" loading="lazy"><span class="badge coral" data-th="Perth Pass">Perth Pass</span><div class="t"><h3>Fremantle</h3><p data-th="เมืองท่าเก่า ตลาด และร้านริมท่าเรือ">The old port town, its markets and harbour-side shops.</p></div></div><div class="map reveal"><img src="img/vicpark.webp" alt="Victoria Park" loading="lazy"><span class="badge coral" data-th="Perth Pass">Perth Pass</span><div class="t"><h3>Victoria Park</h3><p data-th="บ้านเกิดของ Kip ถนนร้านอาหาร และบ้านหลังเล็กของครอบครัว">Kip's hometown: the café strip and the family's little house.</p></div></div></div><p class="also" data-th="Perth Pass คือแผนที่เสริมแบบเสียเงินที่กำลังจะมา ส่วนทริปรอบรัฐ WA อยู่ในแผนถัดไป">Perth Pass maps are a paid add-on on the way. Road trips round WA are planned next.</p></div></section>
 <section id="barista" class="band-warm"><div class="wrap">
   <div class="feat rev">
     <div class="media reveal"><div class="phone"><img src="img/kip-portrait.webp" alt="Kip the Barista on a phone" loading="lazy"></div></div>
