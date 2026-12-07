@@ -129,7 +129,7 @@ h2{font-size:clamp(32px,4.6vw,50px)}
 .now b{display:block;font:600 18px K,sans-serif}.now small{color:var(--mute)}
 .bars{display:flex;gap:3px;align-items:flex-end;height:34px;margin-left:auto}
 .bars i{width:5px;background:var(--sea);border-radius:2px;height:4px;transition:height .1s}
-.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.key-main{grid-column:1/-1}
 .key{background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:12px 14px;text-align:left;cursor:pointer;font:600 15px/1.2 K,sans-serif}
 .key small{display:block;color:var(--mute);font-size:11px;letter-spacing:.12em;margin-bottom:3px}
 .key[aria-pressed=true]{border-color:var(--sea);background:#123c3c;box-shadow:inset 0 0 0 1px var(--sea)}
@@ -322,10 +322,11 @@ footer a{color:var(--mute);text-decoration:none}footer a:hover{color:var(--ink)}
 <section id="radio" class="radio"><img src="img/radio.webp" alt="" loading="lazy"><div class="wrap center">
   <div class="eyebrow" data-th="ฟังได้เลย">On air now</div>
   <h2>Quokka Cafe Radio</h2>
-  <p class="lead" data-th="เพลงทุกเพลงจากในเกมแต่งด้วยโค้ด และเล่นสดในเบราว์เซอร์ของคุณทุกโน้ต เลือกสถานีแล้วฟังได้ทันที เหมาะกับตอนทำงาน อ่านหนังสือ หรือก่อนนอน">Every song in the game is written in code and every note is played live in your browser. Pick a station and press play. Good for work, study or winding down.</p>
+  <p class="lead" data-th="เริ่มที่ Island Café สถานีหลัก 17 เพลงที่ทำขึ้นสำหรับเกม ส่วนสถานีอื่นแต่งด้วยโค้ดและเล่นสดในเบราว์เซอร์ของคุณทุกโน้ต เหมาะกับตอนทำงาน อ่านหนังสือ หรือก่อนนอน">Start with Island Café, the main station: 17 songs made for the game. The other stations are written in code and every note is played live in your browser. Good for work, study or winding down.</p>
   <div class="deck reveal">
     <div class="screen"><div class="freq" id="rf">--.-</div><div class="now"><b id="rn" data-th="เลือกสถานี">Pick a station</b><small id="rd" data-th="วิทยุปิดอยู่">Radio is off</small></div><div class="bars" id="rb"></div></div>
     <div class="keys" id="keys">
+      <button class="key key-main" data-st="island" data-f="94.7"><small data-th="94.7 · ★ สถานีหลัก">94.7 · ★ Main station</small>Island Café</button>
       <button class="key" data-st="seaside" data-f="88.4"><small>88.4</small>Seaside Piano</button>
       <button class="key" data-st="sleep" data-f="90.3"><small>90.3</small>Sleep Lo-fi</button>
       <button class="key" data-st="lofi" data-f="92.1"><small>92.1</small>Island Lo-fi</button>
@@ -385,15 +386,24 @@ document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dat
 const keys=[...document.querySelectorAll('.key')],rf=document.getElementById('rf'),rn=document.getElementById('rn'),rd=document.getElementById('rd'),rb=document.getElementById('rb');
 for(let i=0;i<14;i++)rb.appendChild(document.createElement('i'));const bars=[...rb.children];
 let cur=null,raf=0;
+// Island Café (94.7): the 17 songs made for Quokka Cafe and Kip the Barista, played from the files in kip-barista/
+const ISL=[{t:"Island Café Main Theme",f:"../kip-barista/song-01-island-cafe-main-theme.mp3"},{t:"Busy Morning",f:"../kip-barista/song-02-busy-morning.mp3"},{t:"Rush",f:"../kip-barista/song-03-rush.mp3"},{t:"Mediterranean Harbour",f:"../kip-barista/song-04-mediterranean-harbour.mp3"},{t:"Mediterranean Harbourside",f:"../kip-barista/song-05-mediterranean-harbourside.mp3"},{t:"Campsite Serenade",f:"../kip-barista/song-06-campsite-serenade.mp3"},{t:"Campsite Chill",f:"../kip-barista/song-07-campsite-chill.mp3"},{t:"Campsite in Japan",f:"../kip-barista/song-08-campsite-in-japan.mp3"},{t:"Sunset at the Docks",f:"../kip-barista/song-09-sunset-at-the-docks.mp3"},{t:"Till We Meet Again",f:"../kip-barista/song-10-till-we-meet-again.mp3"},{t:"I Miss You over Quokka Island",f:"../kip-barista/song-11-i-miss-you-over-quokka-island.mp3"},{t:"Two Paths, One Dawn",f:"../kip-barista/song-12-two-paths-one-dawn.mp3"},{t:"We Got Each Other Through the Darkest Day",f:"../kip-barista/song-13-we-got-each-other.mp3"},{t:"Rain on the Window",f:"../kip-barista/song-14-rain-on-the-window.mp3"},{t:"Late Night by the Sea",f:"../kip-barista/song-15-late-night-by-the-sea.mp3"},{t:"You Are Not Here Anymore",f:"../kip-barista/song-16-you-are-not-here-anymore.mp3"},{t:"Island Lullaby",f:"../kip-barista/song-17-island-lullaby.mp3"}],isl={el:null,i:-1};
+function islVol(){if(isl.el)isl.el.volume=Math.min(1,+document.getElementById('rv').value*.6);}
+function islGo(i){const n=ISL.length;isl.i=((i%n)+n)%n;if(!isl.el){isl.el=new Audio();isl.el.preload='auto';isl.el.addEventListener('ended',()=>{if(cur==='island')islGo(isl.i+1);});}
+  isl.el.src=ISL[isl.i].f;islVol();const p=isl.el.play();if(p&&p.catch)p.catch(()=>{});try{localStorage.setItem('qcw-song',String(isl.i));}catch(e){}refresh();}
+function islStart(){if(isl.i<0){let s0=0;try{const v=localStorage.getItem('qcw-song');if(v!=null)s0=(+v+1)||0;}catch(e){}islGo(s0);}else{islVol();const p=isl.el.play();if(p&&p.catch)p.catch(()=>{});}}
+function islOff(){if(isl.el&&!isl.el.paused)isl.el.pause();}
 function th(){return document.documentElement.lang==='th';}
 function refresh(){
   keys.forEach(k=>k.setAttribute('aria-pressed',k.dataset.st===cur));
   if(!cur){rf.textContent='--.-';rn.textContent=th()?'เลือกสถานี':'Pick a station';rd.textContent=th()?'วิทยุปิดอยู่':'Radio is off';return;}
+  if(cur==='island'){const t=ISL[Math.max(0,isl.i)];rf.textContent='94.7';rn.textContent='Island Café';rd.textContent=(th()?'เพลงที่ ':'Song ')+(Math.max(0,isl.i)+1)+'/'+ISL.length+' · '+t.t;return;}
   const k=keys.find(x=>x.dataset.st===cur),S=window.QCR&&QCR.stations[cur];rf.textContent=k.dataset.f;rn.textContent=S?S.name:k.textContent;rd.textContent=S?S.desc:'';}
-function anim(){const v=window.QCR&&QCR.level?QCR.level():0;bars.forEach((b,i)=>b.style.height=Math.max(4,Math.min(34,(v*60)*(0.4+Math.abs(Math.sin(Date.now()/180+i*1.7)))))+'px');raf=requestAnimationFrame(anim);}
-keys.forEach(k=>k.onclick=()=>{if(!window.QCR)return;if(cur===k.dataset.st){QCR.off();cur=null;}else{QCR.play(k.dataset.st);cur=k.dataset.st;if(!raf)anim();}refresh();});
-document.getElementById('roff').onclick=()=>{if(window.QCR)QCR.off();cur=null;refresh();};
-document.getElementById('rv').oninput=e=>{if(window.QCR)QCR.vol(+e.target.value);};
+function anim(){const v=cur==='island'?(isl.el&&!isl.el.paused?.1:0):(window.QCR&&QCR.level?QCR.level():0);bars.forEach((b,i)=>b.style.height=Math.max(4,Math.min(34,(v*60)*(0.4+Math.abs(Math.sin(Date.now()/180+i*1.7)))))+'px');raf=requestAnimationFrame(anim);}
+keys.forEach(k=>k.onclick=()=>{const st=k.dataset.st;if(cur===st){if(st==='island')islOff();else if(window.QCR)QCR.off();cur=null;refresh();return;}
+  if(st==='island'){if(window.QCR)QCR.off();cur='island';islStart();}else{if(!window.QCR)return;islOff();QCR.play(st);cur=st;}if(!raf)anim();refresh();});
+document.getElementById('roff').onclick=()=>{if(window.QCR)QCR.off();islOff();cur=null;refresh();};
+document.getElementById('rv').oninput=e=>{if(window.QCR)QCR.vol(+e.target.value);islVol();};
 let saved='en';try{saved=localStorage.getItem('qcw-lang')||(navigator.language||'').slice(0,2);}catch(e){}
 setLang(saved==='th'?'th':'en');
 })();
