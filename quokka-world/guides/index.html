@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Quokka Cafe World · Kip's island of games and music</title>
+<meta name="description" content="The world of Quokka Cafe: the cozy café RPG Quokka Cafe and Friends, the coffee game Kip the Barista, and Quokka Cafe Radio. Made in Perth, Western Australia.">
+<meta property="og:title" content="Quokka Cafe World">
+<meta property="og:description" content="Brew, build and chill with Kip on Rottnest Island. Two games and a radio, free in your browser.">
+<meta property="og:image" content="../img/hero.webp">
+<meta name="theme-color" content="#0c1d22">
+<link rel="icon" href="../icon-192.png">
+<style>
+@font-face{font-family:K;font-weight:500;src:url(../fonts/kanit-latin-500-normal.woff2);unicode-range:U+0000-0DFF,U+0E80-FFFF}
+@font-face{font-family:K;font-weight:600;src:url(../fonts/kanit-latin-600-normal.woff2);unicode-range:U+0000-0DFF,U+0E80-FFFF}
+@font-face{font-family:K;font-weight:700;src:url(../fonts/kanit-latin-700-normal.woff2);unicode-range:U+0000-0DFF,U+0E80-FFFF}
+@font-face{font-family:K;font-weight:500;src:url(../fonts/kanit-thai-500-normal.woff2);unicode-range:U+0E00-0E7F}
+@font-face{font-family:K;font-weight:600;src:url(../fonts/kanit-thai-600-normal.woff2);unicode-range:U+0E00-0E7F}
+@font-face{font-family:K;font-weight:700;src:url(../fonts/kanit-thai-700-normal.woff2);unicode-range:U+0E00-0E7F}
+:root{--bg:#0c1d22;--bg2:#10272d;--card:#14313a;--line:#24474f;--ink:#eef4ef;--mute:#9fb7b5;--sun:#f6c35b;--coral:#f0795a;--sea:#5fd0c4;--leaf:#8fcf6b;--r:16px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Thai",sans-serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,.disp{font-family:K,system-ui,sans-serif;font-weight:600;line-height:1.12;margin:0}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.eyebrow{font:600 12px/1 K,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--sun);display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.eyebrow:before{content:"";width:8px;height:8px;background:var(--sun);transform:rotate(45deg)}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 17px/1 K,sans-serif;padding:16px 28px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-sun{background:var(--sun);color:#1d1606;box-shadow:0 6px 0 #b8862a}
+.btn-sun:active{transform:translateY(3px);box-shadow:0 3px 0 #b8862a}
+.btn-ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn-ghost:hover{border-color:var(--sun)}
+.btn svg{width:16px;height:16px}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .25s}
+nav.solid{background:rgba(12,29,34,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 16px K,sans-serif}
+.brand img{width:34px;height:34px;border-radius:9px}
+.links{display:flex;gap:20px;margin-left:auto;font:500 14px K,sans-serif}
+.links a{text-decoration:none;color:var(--mute)}.links a:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--mute);font:600 12px K,sans-serif;padding:6px 11px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.navplay{padding:9px 18px;font-size:14px;box-shadow:0 4px 0 #b8862a}
+@media(max-width:860px){.links{display:none}.lang{margin-left:auto}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;text-align:center;overflow:hidden;padding:110px 0 70px}
+.hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(12,29,34,.25),rgba(12,29,34,.75) 70%),linear-gradient(180deg,rgba(12,29,34,.55),rgba(12,29,34,0) 30%,rgba(12,29,34,0) 60%,var(--bg))}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.hero .eyebrow{justify-content:center}
+.hero h1{font-size:clamp(58px,11vw,128px);font-weight:700;letter-spacing:-.01em;text-shadow:0 6px 30px rgba(0,0,0,.45)}
+.hero h1 span{display:block;font-size:.36em;letter-spacing:.55em;color:var(--sun);margin-top:6px;padding-left:.55em}
+.tag{font:500 clamp(18px,2.4vw,23px)/1.4 K,sans-serif;margin:22px auto 30px;max-width:640px;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.small{font:600 11px K,sans-serif;letter-spacing:.16em;color:var(--mute);margin-top:22px;text-transform:uppercase}
+.chips{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chip{display:flex;align-items:center;gap:9px;background:rgba(12,29,34,.72);border:1px solid var(--line);border-radius:12px;padding:8px 14px;text-decoration:none;font:500 13px/1.2 K,sans-serif;text-align:left;backdrop-filter:blur(6px)}
+.chip b{display:block;font-weight:600}.chip small{color:var(--mute);font-size:11px}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+.d-sun{background:var(--sun)}.d-coral{background:var(--coral)}.d-sea{background:var(--sea);box-shadow:0 0 0 4px rgba(95,208,196,.2)}
+
+section{padding:110px 0}
+.center{text-align:center}.center .eyebrow{justify-content:center}
+h2{font-size:clamp(32px,4.6vw,50px)}
+.lead{color:var(--mute);max-width:620px;margin:16px auto 0;font-size:17px}
+
+/* three ways */
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:54px}
+.way{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+.way:hover{transform:translateY(-4px);border-color:var(--sun)}
+.way .ph{aspect-ratio:16/10;overflow:hidden;position:relative}
+.way .ph img{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;left:12px;top:12px;font:600 11px/1 K,sans-serif;letter-spacing:.1em;padding:7px 10px;border-radius:6px;background:var(--sun);color:#1d1606;text-transform:uppercase}
+.badge.coral{background:var(--coral);color:#fff}.badge.sea{background:var(--sea);color:#06201c}
+.way .bd{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
+.way h3{font-size:23px;margin-bottom:8px}
+.way p{color:var(--mute);margin:0 0 18px;font-size:15px}
+.way .go{margin-top:auto;font:600 14px K,sans-serif;color:var(--sun);letter-spacing:.04em}
+@media(max-width:900px){.three{grid-template-columns:1fr}}
+
+/* feature rows */
+.feat{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.feat.rev{grid-template-columns:.9fr 1.1fr}
+.feat.rev .media{order:2}
+.big-word{font:700 clamp(54px,8vw,104px)/1 K,sans-serif;color:transparent;-webkit-text-stroke:1.5px var(--sun);opacity:.85;margin-bottom:10px}
+.feat h2{margin-bottom:16px}
+.feat p{color:var(--mute);margin:0 0 16px}
+.shot{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.strip img{border-radius:10px;aspect-ratio:16/10;object-fit:cover;border:1px solid var(--line)}
+.stats{display:flex;gap:30px;margin:26px 0 30px;flex-wrap:wrap}
+.stat{border-left:3px solid var(--sun);padding-left:14px}
+.stat b{display:block;font:600 28px/1 K,sans-serif}
+.stat span{font:600 11px K,sans-serif;letter-spacing:.14em;color:var(--mute);text-transform:uppercase}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:900px){.feat,.feat.rev{grid-template-columns:1fr;gap:34px}.feat.rev .media{order:0}}
+
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.tile i{font-style:normal;font-size:24px;display:block;margin-bottom:10px}
+.tile h3{font-size:18px;margin-bottom:6px}
+.tile p{color:var(--mute);font-size:14px;margin:0}
+@media(max-width:900px){.grid4{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.grid4{grid-template-columns:1fr}}
+
+/* barista */
+.band-warm{background:linear-gradient(180deg,var(--bg),#2a1d14 18%,#2a1d14 82%,var(--bg))}
+.phone{width:min(330px,80vw);margin:0 auto;border-radius:44px;padding:12px;background:#0b0b0d;box-shadow:0 0 0 2px #3a3a40,0 40px 80px rgba(0,0,0,.5);position:relative}
+.phone img{border-radius:34px;aspect-ratio:9/16;object-fit:cover;width:100%}
+.phone:before{content:"";position:absolute;top:22px;left:50%;width:90px;height:24px;margin-left:-45px;background:#0b0b0d;border-radius:20px;z-index:2}
+.cust{display:flex;gap:10px;margin:22px 0 28px;flex-wrap:wrap}
+.cust img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:3px solid #4a3424}
+.cust span{align-self:center;color:var(--mute);font-size:14px}
+
+/* radio */
+.radio{position:relative;overflow:hidden}
+.radio>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.32}
+.radio:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg),rgba(12,29,34,.55) 25%,rgba(12,29,34,.55) 75%,var(--bg));z-index:1}
+.radio .wrap{position:relative;z-index:2}
+.deck{background:rgba(12,29,34,.86);border:1px solid var(--line);border-radius:22px;padding:28px;max-width:760px;margin:46px auto 0;backdrop-filter:blur(8px)}
+.screen{display:flex;align-items:center;gap:18px;background:#071215;border-radius:14px;padding:18px 20px;border:1px solid var(--line)}
+.freq{font:700 40px/1 K,sans-serif;color:var(--sea);min-width:120px;text-shadow:0 0 18px rgba(95,208,196,.45)}
+.now b{display:block;font:600 18px K,sans-serif}.now small{color:var(--mute)}
+.bars{display:flex;gap:3px;align-items:flex-end;height:34px;margin-left:auto}
+.bars i{width:5px;background:var(--sea);border-radius:2px;height:4px;transition:height .1s}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.key-main{grid-column:1/-1}
+.key{background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:12px 14px;text-align:left;cursor:pointer;font:600 15px/1.2 K,sans-serif}
+.key small{display:block;color:var(--mute);font-size:11px;letter-spacing:.12em;margin-bottom:3px}
+.key[aria-pressed=true]{border-color:var(--sea);background:#123c3c;box-shadow:inset 0 0 0 1px var(--sea)}
+.ctrl{display:flex;align-items:center;gap:14px;margin-top:18px;flex-wrap:wrap}
+.ctrl input{flex:1;min-width:140px;accent-color:var(--sea)}
+.ctrl button{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 16px;font:600 13px K,sans-serif;cursor:pointer}
+.note{color:var(--mute);font-size:13px;margin-top:14px;text-align:center}
+@media(max-width:560px){.keys{grid-template-columns:1fr 1fr}.freq{font-size:30px;min-width:90px}.bars{display:none}}
+
+/* faq */
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px}
+details{border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:10px}
+summary{cursor:pointer;padding:16px 20px;font:600 16px K,sans-serif;list-style:none;display:flex;justify-content:space-between}
+summary:after{content:"+";color:var(--sun)}details[open] summary:after{content:"–"}
+details p{margin:0;padding:0 20px 18px;color:var(--mute)}
+@media(max-width:860px){.faq{grid-template-columns:1fr;gap:20px}}
+
+.maker{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:36px}
+.maker img{width:180px;height:180px;border-radius:50%;object-fit:cover;border:4px solid var(--sun)}
+.maker p{color:var(--mute);margin:10px 0 0}
+@media(max-width:700px){.maker{grid-template-columns:1fr;text-align:center}.maker img{margin:0 auto}}
+
+.final{text-align:center;padding:120px 0 130px}
+.final h2{margin-bottom:28px}
+footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--mute);font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 26px;justify-content:space-between}
+footer nav{position:static;display:flex;gap:18px;flex-wrap:wrap}
+footer a{color:var(--mute);text-decoration:none}footer a:hover{color:var(--ink)}
+
+/* cast */
+.cast{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:50px}
+.who{display:flex;flex-direction:column;background:var(--card);border-radius:var(--r);overflow:hidden;border:1px solid var(--line);text-align:left}
+.who img{width:100%;height:220px;object-fit:cover;object-position:center 30%}
+.who .t{flex:1;color:var(--ink);padding:14px 16px 16px}
+.who h3{font-size:18px}.who .sp{font:600 11px K,sans-serif;letter-spacing:.12em;color:var(--sun);text-transform:uppercase;margin:2px 0 6px}
+.who p{margin:0;color:var(--mute);font-size:13.5px;line-height:1.5}
+.also{margin-top:22px;color:var(--mute);text-align:center;font-size:15px}
+@media(max-width:1000px){.cast{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:620px){.cast{grid-template-columns:1fr 1fr}.who img{height:180px}}
+.cols{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:40px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.box h3{font-size:18px;margin-bottom:10px;display:flex;gap:10px;align-items:center}
+.box ul{margin:0;padding:0;list-style:none;color:var(--mute);font-size:14.5px}
+.box li{padding:6px 0;border-bottom:1px dashed var(--line)}.box li:last-child{border:0}
+.box li b{color:var(--ink);font-weight:600}
+.price{float:right;color:var(--sun);font:600 13px K,sans-serif}
+@media(max-width:900px){.cols{grid-template-columns:1fr}}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:50px}
+@media(max-width:900px){.grid3{grid-template-columns:1fr 1fr}}@media(max-width:560px){.grid3{grid-template-columns:1fr}}
+.maps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:50px;text-align:left}
+.map{border-radius:var(--r);overflow:hidden;background:var(--card);border:1px solid var(--line);position:relative}
+.map img,.map .ph{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.map .ph{display:flex;align-items:center;justify-content:center;font-size:46px;background:linear-gradient(135deg,#1d4a3a,#0f2a2a)}
+.map .t{padding:14px 16px 16px}.map h3{font-size:17px}.map p{margin:4px 0 0;color:var(--mute);font-size:13.5px;line-height:1.5}
+.map.big{grid-column:span 2}.map.big img{aspect-ratio:16/8.1}
+@media(max-width:900px){.maps{grid-template-columns:1fr 1fr}}@media(max-width:560px){.maps{grid-template-columns:1fr}.map.big{grid-column:auto}}
+.bgal{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:46px}.bgal figure{margin:0;background:linear-gradient(180deg,#cfeaf2,#eef6ee);border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}.bgal img{width:100%;aspect-ratio:1;object-fit:contain;padding:10px}.bgal figcaption{background:var(--card);padding:10px 12px;font:600 14px K,sans-serif;text-align:center}@media(max-width:900px){.bgal{grid-template-columns:repeat(3,1fr)}}@media(max-width:560px){.bgal{grid-template-columns:1fr 1fr}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav id="nav"><div class="wrap">
+  <a class="brand" href="#top"><img src="../icon-192.png" alt="">Quokka Cafe World</a>
+  <div class="links">
+    <a href="#game" data-th="เกมหลัก">The Game</a>
+    <a href="#builder">Builder</a>
+    <a href="#barista">Kip the Barista</a>
+    <a href="#radio" data-th="วิทยุ">Radio</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="th" aria-pressed="false">ไทย</button></div>
+  <a class="btn btn-sun navplay" href="https://namchasang.github.io/quokka-cafe/" target="_blank" rel="noopener" data-th="เล่น">Play</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <picture><source media="(orientation:portrait)" srcset="img/hero-tall.webp"><img src="../img/hero.webp" alt="Rottnest Island seen from above in Quokka Cafe and Friends"></picture>
+  <div class="wrap">
+    <div class="eyebrow" data-th="เกาะ Rottnest · เวสเทิร์นออสเตรเลีย">Rottnest Island · Western Australia</div>
+    <h1>Quokka Cafe<span>WORLD</span></h1>
+    <p class="tag" data-th="ชงกาแฟ สร้างเกาะ และพักใจไปกับ Kip ควอกก้าหนุ่มเจ้าของคาเฟ่ริมท่าเรือ">Brew, build and slow down with Kip, the quokka who runs a café by the jetty.</p>
+    <a class="btn btn-sun" href="https://namchasang.github.io/quokka-cafe/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16"><path d="M3 1.5v13L14 8z" fill="currentColor"/></svg><span data-th="เล่นฟรี">Play free</span></a>
+    <div class="small" data-th="เล่นในเบราว์เซอร์ · ไม่ต้องดาวน์โหลด · มือถือและคอม">In your browser · No download · Phone and computer</div>
+    <div class="chips">
+      <a class="chip" href="#game"><span class="dot d-sun"></span><span><b>Quokka Cafe and Friends</b><small data-th="เกม RPG คาเฟ่ · เปิดทดลอง">Café RPG · Soft opening</small></span></a>
+      <a class="chip" href="#barista"><span class="dot d-coral"></span><span><b>Kip the Barista</b><small data-th="เกมชงกาแฟ · เดโมฟรี">Coffee game · Free demo</small></span></a>
+      <a class="chip" href="#radio"><span class="dot d-sea"></span><span><b>Quokka Cafe Radio</b><small data-th="เพลง lo-fi · ฟังได้เลย">Lo-fi music · On air</small></span></a>
+    </div>
+  </div>
+</header>
+
+<section id="world"><div class="wrap center">
+  <div class="eyebrow" data-th="จักรวาล Quokka Cafe">The Quokka Cafe world</div>
+  <h2 data-th="เกาะเดียว สามทางเข้า">One island. Three ways in.</h2>
+  <p class="lead" data-th="เล่นยาวในเกม RPG ชงกาแฟสั้น ๆ บนมือถือ หรือเปิดเพลงจากคาเฟ่ไว้ฟังระหว่างทำงาน ทุกอย่างเกิดบนเกาะเดียวกัน กับเพื่อนกลุ่มเดียวกัน">Settle in for a long game, make a few quick coffees on your phone, or keep the café's music on while you work. Same island, same friends.</p>
+  <div class="three">
+    <a class="way reveal" href="#game"><div class="ph"><img src="../img/game-title.webp" alt="Quokka Cafe and Friends title screen" loading="lazy"><span class="badge" data-th="เปิดทดลอง">Soft opening</span></div>
+      <div class="bd"><h3>Quokka Cafe and Friends</h3><p data-th="เกม RPG ชีวิตบนเกาะ เปิดคาเฟ่ ทำเควสต์ สร้างเกาะในแบบของคุณ และพาพ่อแม่มาอยู่ด้วยกัน">A cozy island life RPG. Run the café, take on quests, build the island your way and bring Mum and Dad home.</p><span class="go" data-th="ดูเกม →">See the game →</span></div></a>
+    <a class="way reveal" href="#barista"><div class="ph"><img src="../img/kip.webp" alt="Kip making coffee" loading="lazy"><span class="badge coral" data-th="เดโมฟรี">Free demo</span></div>
+      <div class="bd"><h3>Kip the Barista</h3><p data-th="เกมแนวตั้งบนมือถือ รับออเดอร์ที่เคาน์เตอร์ แล้วชงให้ตรงกับที่ลูกค้าสั่งทีละแก้ว">A portrait phone game. Take the order at the till, then make each cup exactly the way the customer asked.</p><span class="go" data-th="ดูเกม →">See the game →</span></div></a>
+    <a class="way reveal" href="#radio"><div class="ph"><img src="../img/radio-cover.webp" alt="Quokka Cafe Radio" loading="lazy"><span class="badge sea" data-th="ออนแอร์">On air</span></div>
+      <div class="bd"><h3>Quokka Cafe Radio</h3><p data-th="เพลง lo-fi และเปียโนจากในเกม แต่งด้วยโค้ดและเล่นสดในเบราว์เซอร์ ฟังได้ทันทีในหน้านี้">Lo-fi and piano from the game, written in code and played live in your browser. Tune in right here.</p><span class="go" data-th="เปิดวิทยุ →">Tune in →</span></div></a>
+  </div>
+</div></section>
+
+<section id="game"><div class="wrap">
+  <div class="feat">
+    <div class="media reveal"><div class="shot"><img src="../img/builder.webp" alt="The Island Builder" loading="lazy"></div>
+      <div class="strip"><img src="../img/train.webp" alt="The island train" loading="lazy"><img src="../img/night.webp" alt="The island at night" loading="lazy"><img src="../img/beach.webp" alt="Beach houses" loading="lazy"></div></div>
+    <div class="reveal">
+      <div class="big-word">CAFÉ RPG</div>
+      <div class="eyebrow" data-th="เกมหลัก">The main game</div>
+      <h2>Quokka Cafe and Friends</h2>
+      <p data-th="Kip เพิ่งเรียนจบ และฝันอยากมีกิจการของตัวเองมาตั้งแต่เด็ก เขาออกจากบ้านหลังเล็กใน Victoria Park มาเปิดคาเฟ่ข้างท่าเรือบนเกาะ Rottnest ตอนเช้าเสิร์ฟนักท่องเที่ยว พอปิดร้านก็ออกสำรวจเกาะ ทำเควสต์ และเก็บเงินเพื่อพาพ่อแม่มาอยู่ด้วยกัน">Kip has just finished university and has dreamed of his own business since he was little. He leaves his small home in Victoria Park for a café by the jetty on Rottnest. Mornings are for customers; after closing he explores, helps the locals and saves up to bring Mum and Dad to the island.</p>
+      <div class="stats">
+        <div class="stat"><b data-th="ฟรี">Free</b><span data-th="ช่วงเปิดทดลอง">Soft opening</span></div>
+        <div class="stat"><b>3</b><span data-th="แผนที่">Maps</span></div>
+        <div class="stat"><b>3D</b><span data-th="โลกการ์ตูน">Toon world</span></div>
+      </div>
+      <div class="btns"><a class="btn btn-sun" href="https://namchasang.github.io/quokka-cafe/" target="_blank" rel="noopener" data-th="เล่นฟรี ↗">Play free ↗</a><a class="btn btn-ghost" href="../../quokka-cafe/" data-th="รายละเอียดเกม">Game details</a></div>
+    </div>
+  </div>
+  <div class="grid4">
+    <div class="tile reveal"><i>☕</i><h3 data-th="เปิดคาเฟ่">Run the café</h3><p data-th="ชงเครื่องดื่ม เสิร์ฟลูกค้า จ้างพนักงาน และอัปเกรดร้าน">Make drinks, serve customers, hire staff and upgrade the shop.</p></div>
+    <div class="tile reveal"><i>🏝️</i><h3 data-th="สร้างเกาะ">Island Builder</h3><p data-th="วางต้นไม้ บ้าน ร้านค้า และทางเดิน แล้วเกาะในเกมจะเปลี่ยนตาม">Place trees, houses, shops and paths, and the island in the game changes with you.</p></div>
+    <div class="tile reveal"><i>🎣</i><h3 data-th="ตกปลาและแข่งเรือ">Fish and race</h3><p data-th="ตกปลารอบเกาะ ดำน้ำหาซากเรือ และแข่งเจ็ตสกีรอบ Rottnest">Fish round the island, dive for wreck maps and race jet skis round Rottnest.</p></div>
+    <div class="tile reveal"><i>🏕️</i><h3 data-th="ไปแคมป์">Camp trips</h3><p data-th="นั่งรถตู้ของ Marlo ไปแคมป์ที่น้ำตก ปิ้งมาร์ชเมลโลว์ และดูดาว">Ride in Marlo's van to a waterfall camp, toast marshmallows and watch the stars.</p></div>
+  </div>
+</div></section>
+
+<section id="builder"><div class="wrap">
+  <div class="feat">
+    <div class="reveal">
+      <div class="big-word">BUILD</div>
+      <div class="eyebrow">Island Builder</div>
+      <h2 data-th="สร้างเกาะ Rottnest ในแบบของคุณ">Build Rottnest your way</h2>
+      <p data-th="เปิด Island Builder จากเมนูในเกม วางบ้าน ร้าน ต้นไม้ ถนน และเรือได้ตามใจ แล้วกลับเข้าเกม เกาะจะเปลี่ยนตามที่คุณสร้าง ชาวเกาะเดินบนทางที่คุณวาด รถวิ่งบนถนนที่คุณทำ และธุรกิจที่ซื้อไว้มีรายได้ทุกวัน">Open the Island Builder from the game menu and place houses, shops, trees, roads and boats wherever you like. Back in the game, the island changes to match: islanders walk your paths, buses drive your roads and the businesses you buy earn money every day.</p>
+      <p data-th="อาคารพิเศษบางหลังจะเปิดเควสต์ใหม่เมื่อสร้างเสร็จ เช่น Salt Store สนามบินเล็ก สนามกอล์ฟ และกระท่อมใน Quokka Village">Some special buildings open new quests once they are built, like the Salt Store, the island airstrip, the golf links and the huts of Quokka Village.</p>
+    </div>
+    <div class="media reveal"><div class="shot"><img src="../img/builder.webp" alt="Island Builder" loading="lazy"></div></div>
+  </div>
+  <div class="bgal"><figure class="reveal"><img src="../img/b-islandcottage.webp" alt="Limestone cottage" loading="lazy"><figcaption data-th="บ้านพักหินปูน">Limestone cottage</figcaption></figure><figure class="reveal"><img src="../img/b-units.webp" alt="Yellow holiday units" loading="lazy"><figcaption data-th="บ้านพักสีเหลือง">Yellow holiday units</figcaption></figure><figure class="reveal"><img src="../img/b-cabin.webp" alt="Holiday cabin" loading="lazy"><figcaption data-th="กระท่อมพัก">Holiday cabin</figcaption></figure><figure class="reveal"><img src="../img/b-cottage.webp" alt="Cottage" loading="lazy"><figcaption data-th="กระท่อม">Cottage</figcaption></figure><figure class="reveal"><img src="../img/b-lighthouse.webp" alt="Lighthouse" loading="lazy"><figcaption data-th="ประภาคาร">Lighthouse</figcaption></figure><figure class="reveal"><img src="../img/b-bungalow.webp" alt="Brick bungalow" loading="lazy"><figcaption data-th="บ้านอิฐ">Brick bungalow</figcaption></figure><figure class="reveal"><img src="../img/b-terrace.webp" alt="Terrace" loading="lazy"><figcaption data-th="ทาวน์เฮาส์">Terrace</figcaption></figure><figure class="reveal"><img src="../img/b-cafe.webp" alt="Café" loading="lazy"><figcaption data-th="คาเฟ่">Café</figcaption></figure><figure class="reveal"><img src="../img/b-kiosk.webp" alt="Kiosk" loading="lazy"><figcaption data-th="คีออส">Kiosk</figcaption></figure><figure class="reveal"><img src="../img/b-pub.webp" alt="Corner pub" loading="lazy"><figcaption data-th="โรงแรมหัวมุม">Corner pub</figcaption></figure></div>
+  <div class="cols">
+    <div class="box reveal"><h3>🏠 <span data-th="สิ่งปลูกสร้าง">Buildings</span></h3><ul>
+      <li><b data-th="บ้านบนเกาะ">Island homes</b> · <span data-th="บ้านพักหินปูน บ้านพักสีเหลือง กระท่อม ประภาคาร">limestone cottages, yellow units, cabins, a lighthouse</span></li>
+      <li><b data-th="บ้าน">Houses</b> · <span data-th="บ้าน บ้านอิฐ ทาวน์เฮาส์ อพาร์ตเมนต์">house, brick bungalow, terrace, flats</span></li>
+      <li><b data-th="ร้านค้า">Shops</b> · <span data-th="ร้านค้า คาเฟ่ คีออส โรงแรมหัวมุม ห้างใหญ่">shop, café, kiosk, corner pub, big store</span></li>
+      <li><b data-th="ป้ายและสี">Signs and paint</b> · <span data-th="ตั้งชื่อร้านและเลือกสีผนังเองได้">name your shop and pick the wall colour</span></li></ul></div>
+    <div class="box reveal"><h3>🌳 <span data-th="ธรรมชาติและของตกแต่ง">Nature and decor</span></h3><ul>
+      <li><b data-th="ต้นไม้">Trees</b> · <span data-th="สนเกาะ ทีทรี วอตเทิล ซอลต์บุช และอื่น ๆ">island pine, tea tree, wattle, saltbush and more</span></li>
+      <li><b data-th="ทาง">Paths</b> · <span data-th="ถนนบนเกาะ ทางจักรยานสีแดง ทางเท้า">island roads, red bike paths, footpaths</span></li>
+      <li><b data-th="ของตกแต่ง">Decor</b> · <span data-th="ม้านั่ง โต๊ะปิกนิก กระถาง ร่มชายหาด ท่าเรือ ทุ่น โคมไฟ">benches, picnic tables, planters, beach umbrellas, jetties, buoys, lamps</span></li>
+      <li><b data-th="อัปเกรด">Upgrades</b> · <span data-th="แตะคาเฟ่หรือท่าเรือเพื่ออัปเกรด">tap the café or jetty to upgrade it</span></li></ul></div>
+  </div>
+</div></section>
+<section id="systems"><div class="wrap">
+  <div class="center"><div class="eyebrow" data-th="ระบบในเกม">How the game plays</div>
+  <h2 data-th="ทำอะไรได้บ้างบนเกาะ">So much to do on one island</h2></div>
+  <div class="grid3"><div class="tile reveal"><i>☕</i><h3 data-th="เปิดคาเฟ่">Run the café</h3><p data-th="ชงเครื่องดื่ม เสิร์ฟลูกค้า จ้างพนักงานได้ถึง 3 คน และเพิ่มที่นั่งใต้ร่ม">Brew drinks at the counter, serve tables, hire up to three staff and add umbrella seats.</p></div><div class="tile reveal"><i>📖</i><h3 data-th="เนื้อเรื่องและเควสต์">Story and quests</h3><p data-th="เนื้อเรื่องหลักทั่วเกาะ และเควสต์เสริมที่เปิดเมื่อได้รู้จักชาวเกาะแต่ละคน">A main story across the island, plus side quests that open as you meet each islander.</p></div><div class="tile reveal"><i>🎣</i><h3 data-th="ตกปลา">Fishing</h3><p data-th="รอทุ่นจมแล้วแตะให้ทัน ปลาหายากต้องแตะให้แม่นหลายครั้ง">Wait for the float to dip and tap in time. Rare fish need a few perfect taps.</p></div><div class="tile reveal"><i>🤿</i><h3 data-th="ดำน้ำหาซากเรือ">Wreck dives</h3><p data-th="ดำลงไปที่ซากเรือ เก็บแผนที่ขุมทรัพย์ให้ครบ 3 ชิ้น แล้วไปขุดตรงจุด X">Dive old wrecks for the three pieces of a treasure map, then dig at the X.</p></div><div class="tile reveal"><i>🏁</i><h3 data-th="แข่งเรือ">Boat race</h3><p data-th="แข่งเจ็ตสกีหรือเรือของคุณรอบเกาะ เส้นทางใหม่ทุกครั้ง">Race a jet ski or your own boat once round the island. A new course every race.</p></div><div class="tile reveal"><i>🏕️</i><h3 data-th="ไปแคมป์">Camping trips</h3><p data-th="นั่งรถตู้ของ Marlo ไปน้ำตก Serpentine ว่ายน้ำ ปิ้งมาร์ชเมลโลว์ ดูดาว ขับรถ ATV">Ride in Marlo's van to Serpentine Falls: swim, roast marshmallows, stargaze, ride a quad bike.</p></div><div class="tile reveal"><i>🌠</i><h3 data-th="คืนดาวตก">Meteor nights</h3><p data-th="ทุกคืนที่ 5 ฟ้าจะเต็มไปด้วยดาวตก และมีทริปสุดสัปดาห์กับเพื่อนด้วย">Every fifth night the sky fills with shooting stars. Weekend trips with a friend too.</p></div><div class="tile reveal"><i>📮</i><h3 data-th="ออเดอร์และจดหมาย">Daily orders and mail</h3><p data-th="ออเดอร์พิเศษทุกวัน จดหมายจากบ้านและจากชาวเกาะที่คุณช่วย">A special order every day, and letters from home and from the islanders you help.</p></div><div class="tile reveal"><i>🏝️</i><h3 data-th="Island Code">Island Codes</h3><p data-th="แชร์เกาะของคุณด้วยโค้ด แล้วไปเยี่ยมเกาะของเพื่อน">Share your island with a code and visit your friends' islands.</p></div><div class="tile reveal"><i>📻</i><h3 data-th="วิทยุในเกม">In-game radio</h3><p data-th="เพลง 6 สถานีที่แต่งด้วยโค้ด ชุดเดียวกับ Quokka Cafe Radio">Six stations of music made in code, the same as Quokka Cafe Radio.</p></div><div class="tile reveal"><i>⚙️</i><h3 data-th="ตั้งค่ากราฟิก">Graphics settings</h3><p data-th="เลือก Low, Medium หรือ High และปรับมุมกล้องเองได้ เล่นบนมือถือได้ลื่น">Low, Medium or High, and your own camera tilt, so it runs smoothly on phones.</p></div><div class="tile reveal"><i>💾</i><h3 data-th="ย้ายเซฟได้">Saves that travel</h3><p data-th="เซฟได้ 3 ช่องในเครื่อง และย้ายไปเครื่องอื่นได้">Three save slots on your device, and a way to move them to another one.</p></div></div>
+  <div class="feat" style="margin-top:80px">
+    <div class="media reveal"><div class="shot"><img src="../img/train.webp" alt="The island train" loading="lazy"></div></div>
+    <div class="reveal"><div class="eyebrow" data-th="ยานพาหนะ">Getting around</div><h2 style="font-size:36px" data-th="รถ เรือ และรถไฟ">Bikes, boats and the island train</h2>
+      <div class="box" style="margin-top:20px"><ul><li><b>🚂 <span data-th="รถไฟบนเกาะ">Island train</span></b> · <span data-th="วิ่งบนรางที่คุณวางใน Island Builder">runs on the rail you lay in the Island Builder</span></li><li><b>🚌 <span data-th="รถบัสรอบเกาะ">Island Loop bus</span></b> · <span data-th="ขึ้นนั่งเที่ยวรอบเกาะ Rottnest">hop on and ride round Rottnest</span></li><li><b>🚲 <span data-th="จักรยานของ Kip">Kip's bike</span></b> · <span data-th="สลับปั่นหรือเดินได้ในแตะเดียว">ride or walk with one tap</span></li><li><b>⛴️ <span data-th="เรือข้ามฟาก">Ferry</span></b> · <span data-th="เรือของกัปตัน Gus ข้ามไป Perth">Captain Gus's ferry to Perth</span></li><li><b>🚤 <span data-th="เจ็ตสกีและเรือ">Jet skis and boats</span></b> · <span data-th="ไว้แข่ง ดำน้ำ และตกปลา">for racing, diving and fishing</span></li><li><b>🚐 <span data-th="รถบ้านของ Marlo">Marlo's motorhome</span></b> · <span data-th="พาไปแคมป์ที่น้ำตก">to the waterfall camp</span></li><li><b>🏍️ <span data-th="รถ ATV">Quad bike</span></b> · <span data-th="ขับรอบแคมป์ จอดตรงไหนก็ได้">round the camp, park anywhere</span></li><li><b>🚗 <span data-th="รถบนถนน">Cars on the roads</span></b> · <span data-th="รถเก๋ง รถกระบะ ฟู้ดทรัค รถไอศกรีม ออกแบบเองทั้งหมด">hatchbacks, utes, food trucks, an ice-cream van, all original designs</span></li></ul></div></div>
+  </div>
+</div></section>
+<section id="barista" class="band-warm"><div class="wrap">
+  <div class="feat rev">
+    <div class="media reveal"><div class="phone"><img src="../img/kip-portrait.webp" alt="Kip the Barista on a phone" loading="lazy"></div></div>
+    <div class="reveal">
+      <div class="big-word">BARISTA</div>
+      <div class="eyebrow" data-th="เกมแนวตั้ง">Portrait phone game</div>
+      <h2>Kip the Barista</h2>
+      <p data-th="ภาคแยกของ Quokka Cafe ที่เล่นจบได้ในไม่กี่นาที Kip รับออเดอร์ที่เคาน์เตอร์ แล้วชงกาแฟให้ตรงกับที่ลูกค้าสั่งทีละแก้ว ทั้งนม ฟอง และน้ำเชื่อม ในโหมดเรื่องราว Kip จะเปิดสาขาใหม่ไปทั่ว Perth">A spin-off you can play in a few minutes. Kip takes the order at the till, then you make each cup to match: milk, foam, syrup and all. In story mode Kip opens new cafés across Perth.</p>
+      <div class="cust">
+        <img src="../img/cust-bob.webp" alt="Bob" loading="lazy"><img src="../img/cust-maggie.webp" alt="Maggie" loading="lazy"><img src="../img/cust-rosie.webp" alt="Rosie" loading="lazy"><img src="../img/cust-pete.webp" alt="Pete" loading="lazy"><img src="../img/cust-sal.webp" alt="Sal" loading="lazy">
+        <span data-th="ลูกค้าประจำรอคุณอยู่">Your regulars are waiting</span>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>2</b><span data-th="สาขาในเดโม">Cafés in the demo</span></div>
+        <div class="stat"><b>9:16</b><span data-th="เล่นมือเดียว">One-hand play</span></div>
+      </div>
+      <div class="btns"><a class="btn btn-sun" href="https://kip-the-barista.netlify.app" target="_blank" rel="noopener" data-th="เล่นเดโมฟรี ↗">Play the free demo ↗</a><a class="btn btn-ghost" href="https://payhip.com/b/Ul6GD" target="_blank" rel="noopener" data-th="🛒 ซื้อเกมเต็ม ↗">🛒 Buy the full game ↗</a></div>
+      <p style="font-size:13px;margin-top:14px" data-th="ซื้อผ่าน Payhip แล้วจะได้คีย์ไว้ปลดล็อกเกมเต็มในหน้าเกม">Bought through Payhip: you get a key that unlocks the full game on the game page.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="radio" class="radio"><img src="../img/radio.webp" alt="" loading="lazy"><div class="wrap center">
+  <div class="eyebrow" data-th="ฟังได้เลย">On air now</div>
+  <h2>Quokka Cafe Radio</h2>
+  <p class="lead" data-th="เริ่มที่ Island Café สถานีหลัก 17 เพลงที่ทำขึ้นสำหรับเกม ส่วนสถานีอื่นแต่งด้วยโค้ดและเล่นสดในเบราว์เซอร์ของคุณทุกโน้ต เหมาะกับตอนทำงาน อ่านหนังสือ หรือก่อนนอน">Start with Island Café, the main station: 17 songs made for the game. The other stations are written in code and every note is played live in your browser. Good for work, study or winding down.</p>
+  <div class="deck reveal">
+    <div class="screen"><div class="freq" id="rf">--.-</div><div class="now"><b id="rn" data-th="เลือกสถานี">Pick a station</b><small id="rd" data-th="วิทยุปิดอยู่">Radio is off</small></div><div class="bars" id="rb"></div></div>
+    <div class="keys" id="keys">
+      <button class="key key-main" data-st="island" data-f="94.7"><small data-th="94.7 · ★ สถานีหลัก">94.7 · ★ Main station</small>Island Café</button>
+      <button class="key" data-st="seaside" data-f="88.4"><small>88.4</small>Seaside Piano</button>
+      <button class="key" data-st="sleep" data-f="90.3"><small>90.3</small>Sleep Lo-fi</button>
+      <button class="key" data-st="lofi" data-f="92.1"><small>92.1</small>Island Lo-fi</button>
+      <button class="key" data-st="crystal" data-f="96.9"><small>96.9</small>Crystal Harbour</button>
+      <button class="key" data-st="beats" data-f="99.5"><small>99.5</small>Lo-fi Beats</button>
+      <button class="key" data-st="breeze" data-f="103.5"><small>103.5</small>Asian Breeze</button>
+    </div>
+    <div class="ctrl"><button type="button" id="roff" data-th="■ ปิด">■ Off</button><span aria-hidden="true">🔈</span><input type="range" id="rv" min="0" max="1" step=".01" value=".5" aria-label="Volume"><span aria-hidden="true">🔊</span></div>
+    <p class="note"><span data-th="ฟังแบบเพลย์ลิสต์ยาวบน">Long mixes and a 24/7 stream on</span> <a href="https://www.youtube.com/@QuokkaCafeRadio" target="_blank" rel="noopener">YouTube ↗</a></p>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap faq">
+  <div><div class="eyebrow">FAQ</div><h2 data-th="ก่อนเข้าเกาะ">Before you visit the island</h2></div>
+  <div>
+    <details><summary data-th="เล่นฟรีไหม">Is it free?</summary><p data-th="ฟรีครับ Quokka Cafe and Friends เปิดให้เล่นฟรีช่วงทดลอง Kip the Barista มีเดโมฟรี 2 สาขา (เกมเต็มซื้อครั้งเดียว) และวิทยุฟังฟรีเสมอ">Yes. Quokka Cafe and Friends is free during the soft opening, Kip the Barista has a free two-café demo (the full game is a one-off purchase), and the radio is always free.</p></details>
+    <details><summary data-th="เล่นบนอะไรได้บ้าง">What can I play on?</summary><p data-th="เล่นในเบราว์เซอร์ได้ทั้งมือถือ แท็บเล็ต และคอม ไม่ต้องติดตั้ง Kip the Barista ออกแบบมาให้เล่นบนมือถือแนวตั้ง">Any modern browser on a phone, tablet or computer, nothing to install. Kip the Barista is made for a phone held upright.</p></details>
+    <details><summary data-th="เซฟเกมเก็บไว้ที่ไหน">Where is my game saved?</summary><p data-th="เกมเซฟไว้ในเครื่องของคุณ และย้ายเซฟไปเครื่องอื่นได้จากเมนูในเกม">On your own device. You can move your save to another device from the game menu.</p></details>
+    <details><summary data-th="เหมาะกับเด็กไหม">Is it OK for kids?</summary><p data-th="เหมาะครับ ไม่มีความรุนแรง ไม่มีแชตกับคนแปลกหน้า และไม่มีโฆษณา">Yes. No violence, no chat with strangers and no ads.</p></details>
+    <details><summary data-th="มีภาษาไทยไหม">Is there a Thai version?</summary><p data-th="ตอนนี้เกมเป็นภาษาอังกฤษ ภาษาไทยสำหรับเมนูและเนื้อเรื่องหลักอยู่ในแผนถัดไป">The games are in English for now. Thai menus and main story are next on the plan.</p></details>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="maker reveal">
+    <img src="../img/kip.webp" alt="Kip">
+    <div><div class="eyebrow" data-th="ผู้สร้าง">The maker</div><h2 style="font-size:34px">Paul Perth</h2>
+      <p data-th="Paul เป็นคนไทยที่อาศัยอยู่ใน Perth ชอบเกาะ Rottnest และควอกก้าที่ยิ้มให้ทุกคน เขาสร้างโลกของ Quokka Cafe ทีละชิ้นกับ AI agent ที่ Paul Perth AI Lab และเล่าเบื้องหลังทุกสัปดาห์บน Dev Log">Paul is Thai and lives in Perth, where Rottnest and its smiling quokkas are a short ferry ride away. He builds the Quokka Cafe world piece by piece with AI agents at Paul Perth AI Lab and shares the behind-the-scenes in his Dev Log.</p>
+      <div class="btns" style="margin-top:20px"><a class="btn btn-ghost" href="../../" data-th="Paul Perth AI Lab →">Paul Perth AI Lab →</a></div></div>
+  </div>
+</div></section>
+
+<div class="final"><div class="wrap">
+  <div class="eyebrow" style="justify-content:center" data-th="คาเฟ่เปิดแล้ว">The café is open</div>
+  <h2 data-th="Kip รอคุณอยู่ที่ท่าเรือ">Kip is waiting at the jetty</h2>
+  <a class="btn btn-sun" href="https://namchasang.github.io/quokka-cafe/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16"><path d="M3 1.5v13L14 8z" fill="currentColor"/></svg><span data-th="เล่นฟรี">Play free</span></a>
+</div></div>
+
+<footer><div class="wrap">
+  <div>© 2026 Quokka Cafe World · <span data-th="สร้างที่ Perth, เวสเทิร์นออสเตรเลีย">Made in Perth, Western Australia</span> · Paul Perth AI Lab</div>
+  <nav><a href="https://namchasang.github.io/quokka-cafe/" target="_blank" rel="noopener">Quokka Cafe and Friends</a><a href="https://kip-the-barista.netlify.app" target="_blank" rel="noopener">Kip the Barista</a><a href="https://payhip.com/b/Ul6GD" target="_blank" rel="noopener" data-th="ซื้อ Kip the Barista">Buy Kip the Barista</a><a href="#radio">Radio</a><a href="https://www.youtube.com/@QuokkaCafeRadio" target="_blank" rel="noopener">YouTube</a></nav>
+</div></footer>
+
+<script src="../radio.js"></script>
+<script>
+(()=>{
+const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40),{passive:true});
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+/* language */
+const els=[...document.querySelectorAll('[data-th]')];els.forEach(el=>el.dataset.en=el.textContent);
+function setLang(l){els.forEach(el=>el.textContent=l==='th'?el.dataset.th:el.dataset.en);document.documentElement.lang=l;
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));try{localStorage.setItem('qcw-lang',l);}catch(e){}refresh();}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+/* radio */
+const keys=[...document.querySelectorAll('.key')],rf=document.getElementById('rf'),rn=document.getElementById('rn'),rd=document.getElementById('rd'),rb=document.getElementById('rb');
+for(let i=0;i<14;i++)rb.appendChild(document.createElement('i'));const bars=[...rb.children];
+let cur=null,raf=0;
+// Island Café (94.7): the 17 songs made for Quokka Cafe and Kip the Barista, played from the files in kip-barista/
+const ISL=[{t:"Island Café Main Theme",f:"../kip-barista/song-01-island-cafe-main-theme.mp3"},{t:"Busy Morning",f:"../kip-barista/song-02-busy-morning.mp3"},{t:"Rush",f:"../kip-barista/song-03-rush.mp3"},{t:"Mediterranean Harbour",f:"../kip-barista/song-04-mediterranean-harbour.mp3"},{t:"Mediterranean Harbourside",f:"../kip-barista/song-05-mediterranean-harbourside.mp3"},{t:"Campsite Serenade",f:"../kip-barista/song-06-campsite-serenade.mp3"},{t:"Campsite Chill",f:"../kip-barista/song-07-campsite-chill.mp3"},{t:"Campsite in Japan",f:"../kip-barista/song-08-campsite-in-japan.mp3"},{t:"Sunset at the Docks",f:"../kip-barista/song-09-sunset-at-the-docks.mp3"},{t:"Till We Meet Again",f:"../kip-barista/song-10-till-we-meet-again.mp3"},{t:"I Miss You over Quokka Island",f:"../kip-barista/song-11-i-miss-you-over-quokka-island.mp3"},{t:"Two Paths, One Dawn",f:"../kip-barista/song-12-two-paths-one-dawn.mp3"},{t:"We Got Each Other Through the Darkest Day",f:"../kip-barista/song-13-we-got-each-other.mp3"},{t:"Rain on the Window",f:"../kip-barista/song-14-rain-on-the-window.mp3"},{t:"Late Night by the Sea",f:"../kip-barista/song-15-late-night-by-the-sea.mp3"},{t:"You Are Not Here Anymore",f:"../kip-barista/song-16-you-are-not-here-anymore.mp3"},{t:"Island Lullaby",f:"../kip-barista/song-17-island-lullaby.mp3"}],isl={el:null,i:-1};
+function islVol(){if(isl.el)isl.el.volume=Math.min(1,+document.getElementById('rv').value*.6);}
+function islGo(i){const n=ISL.length;isl.i=((i%n)+n)%n;if(!isl.el){isl.el=new Audio();isl.el.preload='auto';isl.el.addEventListener('ended',()=>{if(cur==='island')islGo(isl.i+1);});}
+  isl.el.src=ISL[isl.i].f;islVol();const p=isl.el.play();if(p&&p.catch)p.catch(()=>{});try{localStorage.setItem('qcw-song',String(isl.i));}catch(e){}refresh();}
+function islStart(){if(isl.i<0){let s0=0;try{const v=localStorage.getItem('qcw-song');if(v!=null)s0=(+v+1)||0;}catch(e){}islGo(s0);}else{islVol();const p=isl.el.play();if(p&&p.catch)p.catch(()=>{});}}
+function islOff(){if(isl.el&&!isl.el.paused)isl.el.pause();}
+function th(){return document.documentElement.lang==='th';}
+function refresh(){
+  keys.forEach(k=>k.setAttribute('aria-pressed',k.dataset.st===cur));
+  if(!cur){rf.textContent='--.-';rn.textContent=th()?'เลือกสถานี':'Pick a station';rd.textContent=th()?'วิทยุปิดอยู่':'Radio is off';return;}
+  if(cur==='island'){const t=ISL[Math.max(0,isl.i)];rf.textContent='94.7';rn.textContent='Island Café';rd.textContent=(th()?'เพลงที่ ':'Song ')+(Math.max(0,isl.i)+1)+'/'+ISL.length+' · '+t.t;return;}
+  const k=keys.find(x=>x.dataset.st===cur),S=window.QCR&&QCR.stations[cur];rf.textContent=k.dataset.f;rn.textContent=S?S.name:k.textContent;rd.textContent=S?S.desc:'';}
+function anim(){const v=cur==='island'?(isl.el&&!isl.el.paused?.1:0):(window.QCR&&QCR.level?QCR.level():0);bars.forEach((b,i)=>b.style.height=Math.max(4,Math.min(34,(v*60)*(0.4+Math.abs(Math.sin(Date.now()/180+i*1.7)))))+'px');raf=requestAnimationFrame(anim);}
+keys.forEach(k=>k.onclick=()=>{const st=k.dataset.st;if(cur===st){if(st==='island')islOff();else if(window.QCR)QCR.off();cur=null;refresh();return;}
+  if(st==='island'){if(window.QCR)QCR.off();cur='island';islStart();}else{if(!window.QCR)return;islOff();QCR.play(st);cur=st;}if(!raf)anim();refresh();});
+document.getElementById('roff').onclick=()=>{if(window.QCR)QCR.off();islOff();cur=null;refresh();};
+document.getElementById('rv').oninput=e=>{if(window.QCR)QCR.vol(+e.target.value);islVol();};
+let saved='en';try{saved=localStorage.getItem('qcw-lang')||(navigator.language||'').slice(0,2);}catch(e){}
+setLang(saved==='th'?'th':'en');
+})();
+</script>
+</body>
+</html>
