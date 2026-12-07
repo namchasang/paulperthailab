@@ -158,6 +158,34 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--mute);fo
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 26px;justify-content:space-between}
 footer nav{position:static;display:flex;gap:18px;flex-wrap:wrap}
 footer a{color:var(--mute);text-decoration:none}footer a:hover{color:var(--ink)}
+
+/* cast */
+.cast{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:50px}
+.who{display:flex;flex-direction:column;background:var(--card);border-radius:var(--r);overflow:hidden;border:1px solid var(--line);text-align:left}
+.who img{width:100%;height:220px;object-fit:cover;object-position:center 30%}
+.who .t{flex:1;color:var(--ink);padding:14px 16px 16px}
+.who h3{font-size:18px}.who .sp{font:600 11px K,sans-serif;letter-spacing:.12em;color:var(--sun);text-transform:uppercase;margin:2px 0 6px}
+.who p{margin:0;color:var(--mute);font-size:13.5px;line-height:1.5}
+.also{margin-top:22px;color:var(--mute);text-align:center;font-size:15px}
+@media(max-width:1000px){.cast{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:620px){.cast{grid-template-columns:1fr 1fr}.who img{height:180px}}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.box h3{font-size:18px;margin-bottom:10px;display:flex;gap:10px;align-items:center}
+.box ul{margin:0;padding:0;list-style:none;color:var(--mute);font-size:14.5px}
+.box li{padding:6px 0;border-bottom:1px dashed var(--line)}.box li:last-child{border:0}
+.box li b{color:var(--ink);font-weight:600}
+.price{float:right;color:var(--sun);font:600 13px K,sans-serif}
+@media(max-width:900px){.cols{grid-template-columns:1fr}}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:50px}
+@media(max-width:900px){.grid3{grid-template-columns:1fr 1fr}}@media(max-width:560px){.grid3{grid-template-columns:1fr}}
+.maps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:50px;text-align:left}
+.map{border-radius:var(--r);overflow:hidden;background:var(--card);border:1px solid var(--line);position:relative}
+.map img,.map .ph{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.map .ph{display:flex;align-items:center;justify-content:center;font-size:46px;background:linear-gradient(135deg,#1d4a3a,#0f2a2a)}
+.map .t{padding:14px 16px 16px}.map h3{font-size:17px}.map p{margin:4px 0 0;color:var(--mute);font-size:13.5px;line-height:1.5}
+.map.big{grid-column:span 2}.map.big img{aspect-ratio:16/8.1}
+@media(max-width:900px){.maps{grid-template-columns:1fr 1fr}}@media(max-width:560px){.maps{grid-template-columns:1fr}.map.big{grid-column:auto}}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
@@ -169,6 +197,9 @@ footer a{color:var(--mute);text-decoration:none}footer a:hover{color:var(--ink)}
   <a class="brand" href="#top"><img src="icon-192.png" alt="">Quokka Cafe World</a>
   <div class="links">
     <a href="#game" data-th="เกมหลัก">The Game</a>
+    <a href="#cast" data-th="ตัวละคร">Characters</a>
+    <a href="#builder">Builder</a>
+    <a href="#maps" data-th="แผนที่">Maps</a>
     <a href="#barista">Kip the Barista</a>
     <a href="#radio" data-th="วิทยุ">Radio</a>
     <a href="#faq">FAQ</a>
@@ -232,6 +263,55 @@ footer a{color:var(--mute);text-decoration:none}footer a:hover{color:var(--ink)}
   </div>
 </div></section>
 
+<section id="cast"><div class="wrap center">
+  <div class="eyebrow" data-th="ชาวเกาะ">The islanders</div>
+  <h2 data-th="ตัวละคร">Meet Kip and friends</h2>
+  <p class="lead" data-th="ทุกคนบนเกาะเป็นสัตว์ออสเตรเลีย ปั้นเป็นโมเดล 3D สไตล์อนิเมะ แต่ละตัวมีเรื่องและเควสต์ของตัวเอง">Everyone on the island is an Australian animal, made as a 3D anime-style model, and each one has a story and quests of their own.</p>
+  <div class="cast"><div class="who reveal"><img src="img/c-kip.webp" alt="Kip" loading="lazy"><div class="t"><h3>Kip</h3><div class="sp" data-th="ควอกก้า · เจ้าของคาเฟ่">Quokka · café owner</div><p data-th="เพิ่งเรียนจบและได้ทำตามฝันวัยเด็ก เปิดคาเฟ่ริมท่าเรือ ตัวละครที่คุณเล่น">Just out of university, living his childhood dream: a café by the jetty. The one you play.</p></div></div><div class="who reveal"><img src="img/c-mum.webp" alt="Mum" loading="lazy"><div class="t"><h3>Mum</h3><div class="sp" data-th="ควอกก้า · แม่ของ Kip">Quokka · Kip's mum</div><p data-th="ยังอยู่ที่ Victoria Park และเขียนจดหมายมาหา ช่วงหลังของเรื่องจะมาช่วยงานที่คาเฟ่">Still in Victoria Park, writing letters. Comes to help at the café later in the story.</p></div></div><div class="who reveal"><img src="img/c-dad.webp" alt="Dad" loading="lazy"><div class="t"><h3>Dad</h3><div class="sp" data-th="ควอกก้า · ช่างไม้">Quokka · carpenter</div><p data-th="ช่างไม้มือดี การพาพ่อกับแม่มาอยู่บนเกาะคือเป้าหมายใหญ่ของ Kip">Handy with a hammer. Bringing Mum and Dad to the island is Kip's big goal.</p></div></div><div class="who reveal"><img src="img/c-gus.webp" alt="Captain Gus" loading="lazy"><div class="t"><h3>Captain Gus</h3><div class="sp" data-th="นกกระทุง · กัปตันเรือข้ามฟาก">Pelican · ferry captain</div><p data-th="พา Kip มาถึงเกาะในวันแรก และจดบันทึกปลาที่จับได้รอบเกาะ">Brings Kip to Rottnest on day one and keeps a book of the fish caught round the island.</p></div></div><div class="who reveal"><img src="img/c-bob.webp" alt="Bob" loading="lazy"><div class="t"><h3>Bob</h3><div class="sp" data-th="โคอาล่า · นักท่องเที่ยว">Koala · tourist</div><p data-th="เที่ยวพักผ่อนไม่รู้จบ ชวน Kip ไปจิบชาริมกองไฟที่น้ำตก">On a holiday that never ends. Invites Kip for campfire tea at the falls.</p></div></div><div class="who reveal"><img src="img/c-mina.webp" alt="Mina" loading="lazy"><div class="t"><h3>Mina</h3><div class="sp" data-th="นกนางนวล · แม่ลูกสาม">Gull · mother of three</div><p data-th="ลูกนก Pip, Squall และ Crumb ต้องเรียนบิน และต้องใจเย็นมาก">Her chicks Pip, Squall and Crumb need flying lessons, and a lot of patience.</p></div></div><div class="who reveal"><img src="img/c-hoot.webp" alt="Old Hoot" loading="lazy"><div class="t"><h3>Old Hoot</h3><div class="sp" data-th="นกฮูก · ผู้ดูแลประภาคาร">Owl · lighthouse keeper</div><p data-th="ขอให้ถ่ายรูปสวนรอบประภาคาร แล้วให้คะแนน 1 ถึง 3 ดาว">Asks for a photo of the lighthouse garden and gives it one to three stars.</p></div></div><div class="who reveal"><img src="img/c-skye.webp" alt="Skye" loading="lazy"><div class="t"><h3>Skye</h3><div class="sp" data-th="นกออสเปรย์ · เรนเจอร์">Osprey · ranger</div><p data-th="ดูแลมุมธรรมชาติของเกาะ ทั้งควอกก้าป่าและชายหาด">Looks after the island's wild corners, its quokkas and its beaches.</p></div></div><div class="who reveal"><img src="img/c-remy.webp" alt="Remy" loading="lazy"><div class="t"><h3>Remy</h3><div class="sp" data-th="พอสซั่ม · รถกาแฟ">Possum · coffee cart</div><p data-th="คู่แข่งที่เป็นมิตรของ Kip ชนะเขา 3 ครั้งในการแข่งเจ็ตสกีเพื่อรับเจ็ตสกีสีทอง">Kip's friendly rival. Beat him in three jet-ski races to win the gold jet ski.</p></div></div><div class="who reveal"><img src="img/c-nonna.webp" alt="Nonna Shell" loading="lazy"><div class="t"><h3>Nonna Shell</h3><div class="sp" data-th="เต่าทะเล · ร้านชา">Turtle · tea shop</div><p data-th="ใจเย็น รอบรู้ และมีเรื่องเล่าของเกาะเต็มไปหมด ร้านชาของเธอเหมือนบ้านหลังที่สองของทุกคน">Slow, wise and full of island stories. Her tea shop is everyone's second home.</p></div></div></div>
+  <p class="also" data-th="และอีกมากมาย: Marlo ควอกก้านักเดินทางกับรถบ้านของเธอ ลูกค้าประจำ ชาวเกาะที่เดินเล่นและปั่นจักรยาน และควอกก้าป่าทั่วเกาะ">Plus Marlo, the travelling quokka with her motorhome, café regulars, islanders out walking and cycling, and wild quokkas everywhere.</p>
+</div></section>
+<section id="builder"><div class="wrap">
+  <div class="feat">
+    <div class="reveal">
+      <div class="big-word">BUILD</div>
+      <div class="eyebrow">Island Builder</div>
+      <h2 data-th="สร้างเกาะ Rottnest ในแบบของคุณ">Build Rottnest your way</h2>
+      <p data-th="เปิด Island Builder จากเมนูในเกม วางบ้าน ร้าน ต้นไม้ ถนน และเรือได้ตามใจ แล้วกลับเข้าเกม เกาะจะเปลี่ยนตามที่คุณสร้าง ชาวเกาะเดินบนทางที่คุณวาด รถวิ่งบนถนนที่คุณทำ และธุรกิจที่ซื้อไว้มีรายได้ทุกวัน">Open the Island Builder from the game menu and place houses, shops, trees, roads and boats wherever you like. Back in the game, the island changes to match: islanders walk your paths, buses drive your roads and the businesses you buy earn money every day.</p>
+      <p data-th="อาคารพิเศษบางหลังจะเปิดเควสต์ใหม่เมื่อสร้างเสร็จ เช่น Salt Store สนามบินเล็ก สนามกอล์ฟ และกระท่อมใน Quokka Village">Some special buildings open new quests once they are built, like the Salt Store, the island airstrip, the golf links and the huts of Quokka Village.</p>
+    </div>
+    <div class="media reveal"><div class="shot"><img src="img/builder.webp" alt="Island Builder" loading="lazy"></div></div>
+  </div>
+  <div class="cols">
+    <div class="box reveal"><h3>🏠 <span data-th="สิ่งปลูกสร้าง">Buildings</span></h3><ul>
+      <li><b data-th="บ้านบนเกาะ">Island homes</b> · <span data-th="บ้านพักหินปูน บ้านพักสีเหลือง กระท่อม ประภาคาร">limestone cottages, yellow units, cabins, a lighthouse</span></li>
+      <li><b data-th="บ้าน">Houses</b> · <span data-th="บ้าน บ้านอิฐ ทาวน์เฮาส์ อพาร์ตเมนต์">house, brick bungalow, terrace, flats</span></li>
+      <li><b data-th="ร้านค้า">Shops</b> · <span data-th="ร้านค้า คาเฟ่ คีออส โรงแรมหัวมุม ห้างใหญ่">shop, café, kiosk, corner pub, big store</span></li>
+      <li><b data-th="ป้ายและสี">Signs and paint</b> · <span data-th="ตั้งชื่อร้านและเลือกสีผนังเองได้">name your shop and pick the wall colour</span></li></ul></div>
+    <div class="box reveal"><h3>💼 <span data-th="ธุรกิจที่มีรายได้">Businesses that pay</span></h3><ul>
+      <li><b data-th="ฟู้ดทรัค">Food truck</b><span class="price">+120/day</span></li>
+      <li><b data-th="ร้านเจลาโต้">Gelato shop</b><span class="price">+260/day</span></li>
+      <li><b>Fish &amp; chips</b><span class="price">+420/day</span></li>
+      <li><b data-th="ร้านอาหารไทย">Thai restaurant</b><span class="price">+850/day</span></li>
+      <li><b data-th="บ้านพักให้เช่า">Holiday rentals</b><span class="price">+250/day</span></li>
+      <li><b data-th="เรือประมง เรือปาร์ตี้ เฟอร์รี่">Fishing, party and charter boats</b><span class="price">+330–1,600</span></li></ul></div>
+    <div class="box reveal"><h3>🌳 <span data-th="ธรรมชาติและของตกแต่ง">Nature and decor</span></h3><ul>
+      <li><b data-th="ต้นไม้">Trees</b> · <span data-th="สนเกาะ ทีทรี วอตเทิล ซอลต์บุช และอื่น ๆ">island pine, tea tree, wattle, saltbush and more</span></li>
+      <li><b data-th="ทาง">Paths</b> · <span data-th="ถนนบนเกาะ ทางจักรยานสีแดง ทางเท้า">island roads, red bike paths, footpaths</span></li>
+      <li><b data-th="ของตกแต่ง">Decor</b> · <span data-th="ม้านั่ง โต๊ะปิกนิก กระถาง ร่มชายหาด ท่าเรือ ทุ่น โคมไฟ">benches, picnic tables, planters, beach umbrellas, jetties, buoys, lamps</span></li>
+      <li><b data-th="อัปเกรด">Upgrades</b> · <span data-th="แตะคาเฟ่หรือท่าเรือเพื่ออัปเกรด">tap the café or jetty to upgrade it</span></li></ul></div>
+  </div>
+</div></section>
+<section id="systems"><div class="wrap">
+  <div class="center"><div class="eyebrow" data-th="ระบบในเกม">How the game plays</div>
+  <h2 data-th="ทำอะไรได้บ้างบนเกาะ">So much to do on one island</h2></div>
+  <div class="grid3"><div class="tile reveal"><i>☕</i><h3 data-th="เปิดคาเฟ่">Run the café</h3><p data-th="ชงเครื่องดื่ม เสิร์ฟลูกค้า จ้างพนักงานได้ถึง 3 คน และเพิ่มที่นั่งใต้ร่ม">Brew drinks at the counter, serve tables, hire up to three staff and add umbrella seats.</p></div><div class="tile reveal"><i>📖</i><h3 data-th="เนื้อเรื่องและเควสต์">Story and quests</h3><p data-th="เนื้อเรื่องหลักทั่วเกาะ และเควสต์เสริมที่เปิดเมื่อได้รู้จักชาวเกาะแต่ละคน">A main story across the island, plus side quests that open as you meet each islander.</p></div><div class="tile reveal"><i>🎣</i><h3 data-th="ตกปลา">Fishing</h3><p data-th="รอทุ่นจมแล้วแตะให้ทัน ปลาหายากต้องแตะให้แม่นหลายครั้ง">Wait for the float to dip and tap in time. Rare fish need a few perfect taps.</p></div><div class="tile reveal"><i>🤿</i><h3 data-th="ดำน้ำหาซากเรือ">Wreck dives</h3><p data-th="ดำลงไปที่ซากเรือ เก็บแผนที่ขุมทรัพย์ให้ครบ 3 ชิ้น แล้วไปขุดตรงจุด X">Dive old wrecks for the three pieces of a treasure map, then dig at the X.</p></div><div class="tile reveal"><i>🏁</i><h3 data-th="แข่งเรือ">Boat race</h3><p data-th="แข่งเจ็ตสกีหรือเรือของคุณรอบเกาะ เส้นทางใหม่ทุกครั้ง">Race a jet ski or your own boat once round the island. A new course every race.</p></div><div class="tile reveal"><i>🏕️</i><h3 data-th="ไปแคมป์">Camping trips</h3><p data-th="นั่งรถตู้ของ Marlo ไปน้ำตก Serpentine ว่ายน้ำ ปิ้งมาร์ชเมลโลว์ ดูดาว ขับรถ ATV">Ride in Marlo's van to Serpentine Falls: swim, roast marshmallows, stargaze, ride a quad bike.</p></div><div class="tile reveal"><i>🌠</i><h3 data-th="คืนดาวตก">Meteor nights</h3><p data-th="ทุกคืนที่ 5 ฟ้าจะเต็มไปด้วยดาวตก และมีทริปสุดสัปดาห์กับเพื่อนด้วย">Every fifth night the sky fills with shooting stars. Weekend trips with a friend too.</p></div><div class="tile reveal"><i>📮</i><h3 data-th="ออเดอร์และจดหมาย">Daily orders and mail</h3><p data-th="ออเดอร์พิเศษทุกวัน จดหมายจากบ้านและจากชาวเกาะที่คุณช่วย">A special order every day, and letters from home and from the islanders you help.</p></div><div class="tile reveal"><i>🏝️</i><h3 data-th="Island Code">Island Codes</h3><p data-th="แชร์เกาะของคุณด้วยโค้ด แล้วไปเยี่ยมเกาะของเพื่อน">Share your island with a code and visit your friends' islands.</p></div><div class="tile reveal"><i>📻</i><h3 data-th="วิทยุในเกม">In-game radio</h3><p data-th="เพลง 6 สถานีที่แต่งด้วยโค้ด ชุดเดียวกับ Quokka Cafe Radio">Six stations of music made in code, the same as Quokka Cafe Radio.</p></div><div class="tile reveal"><i>⚙️</i><h3 data-th="ตั้งค่ากราฟิก">Graphics settings</h3><p data-th="เลือก Low, Medium หรือ High และปรับมุมกล้องเองได้ เล่นบนมือถือได้ลื่น">Low, Medium or High, and your own camera tilt, so it runs smoothly on phones.</p></div><div class="tile reveal"><i>💾</i><h3 data-th="ย้ายเซฟได้">Saves that travel</h3><p data-th="เซฟได้ 3 ช่องในเครื่อง และย้ายไปเครื่องอื่นได้">Three save slots on your device, and a way to move them to another one.</p></div></div>
+  <div class="feat" style="margin-top:80px">
+    <div class="media reveal"><div class="shot"><img src="img/train.webp" alt="The island train" loading="lazy"></div></div>
+    <div class="reveal"><div class="eyebrow" data-th="ยานพาหนะ">Getting around</div><h2 style="font-size:36px" data-th="รถ เรือ และรถไฟ">Bikes, boats and the island train</h2>
+      <div class="box" style="margin-top:20px"><ul><li><b>🚂 <span data-th="รถไฟบนเกาะ">Island train</span></b> · <span data-th="วิ่งบนรางที่คุณวางใน Island Builder">runs on the rail you lay in the Island Builder</span></li><li><b>🚌 <span data-th="รถบัสรอบเกาะ">Island Loop bus</span></b> · <span data-th="ขึ้นนั่งเที่ยวรอบเกาะ Rottnest">hop on and ride round Rottnest</span></li><li><b>🚲 <span data-th="จักรยานของ Kip">Kip's bike</span></b> · <span data-th="สลับปั่นหรือเดินได้ในแตะเดียว">ride or walk with one tap</span></li><li><b>⛴️ <span data-th="เรือข้ามฟาก">Ferry</span></b> · <span data-th="เรือของกัปตัน Gus ข้ามไป Perth">Captain Gus's ferry to Perth</span></li><li><b>🚤 <span data-th="เจ็ตสกีและเรือ">Jet skis and boats</span></b> · <span data-th="ไว้แข่ง ดำน้ำ และตกปลา">for racing, diving and fishing</span></li><li><b>🚐 <span data-th="รถบ้านของ Marlo">Marlo's motorhome</span></b> · <span data-th="พาไปแคมป์ที่น้ำตก">to the waterfall camp</span></li><li><b>🏍️ <span data-th="รถ ATV">Quad bike</span></b> · <span data-th="ขับรอบแคมป์ จอดตรงไหนก็ได้">round the camp, park anywhere</span></li><li><b>🚗 <span data-th="รถบนถนน">Cars on the roads</span></b> · <span data-th="รถเก๋ง รถกระบะ ฟู้ดทรัค รถไอศกรีม ออกแบบเองทั้งหมด">hatchbacks, utes, food trucks, an ice-cream van, all original designs</span></li></ul></div></div>
+  </div>
+</div></section>
+<section id="maps"><div class="wrap center"><div class="eyebrow" data-th="แผนที่">The map</div><h2 data-th="จาก Rottnest สู่ Perth">From Rottnest to Perth</h2><p class="lead" data-th="ทุกแผนที่จำลองจากสถานที่จริงรอบ Perth เริ่มที่เกาะ Rottnest แล้วนั่งเรือข้ามฟากไปเมือง">Every map is modelled on real places around Perth. It starts on Rottnest Island, then the ferry takes you to the city.</p><div class="maps"><div class="map big reveal"><img src="img/hero.webp" alt="Rottnest Island" loading="lazy"><span class="badge " data-th="เล่นฟรี">Free</span><div class="t"><h3>Rottnest Island</h3><p data-th="เกาะหลักของเกม คาเฟ่ของ Kip ท่าเรือ ประภาคาร ชายหาด ทางรถไฟ และทุกอย่างที่คุณสร้างเอง">The heart of the game: Kip's café, the jetty, the lighthouse, beaches, the railway and everything you build.</p></div></div><div class="map reveal"><img src="img/southperth.webp" alt="South Perth" loading="lazy"><span class="badge " data-th="เล่นฟรี">Free</span><div class="t"><h3>South Perth</h3><p data-th="ริมแม่น้ำ Swan มองเห็นตึกในเมืองอีกฝั่ง">On the Swan River, with the city skyline across the water.</p></div></div><div class="map reveal"><img src="img/heirisson.webp" alt="Heirisson Island" loading="lazy"><span class="badge " data-th="เล่นฟรี">Free</span><div class="t"><h3>Heirisson Island</h3><p data-th="เกาะเล็กกลางแม่น้ำ มีจิงโจ้อาศัยอยู่">A small island in the river where kangaroos live.</p></div></div><div class="map reveal"><img src="img/eq.webp" alt="Perth CBD" loading="lazy"><span class="badge " data-th="เล่นฟรี">Free</span><div class="t"><h3>Perth CBD</h3><p data-th="ตึกสูงและท่าเรือริมน้ำกลางเมือง">City towers and the waterfront quay.</p></div></div><div class="map reveal"><div class="ph">🏕️</div><span class="badge " data-th="เล่นฟรี">Free</span><div class="t"><h3>Serpentine Falls</h3><p data-th="แคมป์ริมน้ำตก ไปกับรถบ้านของ Marlo">A waterfall camp, reached in Marlo's motorhome.</p></div></div><div class="map reveal"><img src="img/freo.webp" alt="Fremantle" loading="lazy"><span class="badge coral" data-th="Perth Pass">Perth Pass</span><div class="t"><h3>Fremantle</h3><p data-th="เมืองท่าเก่า ตลาด และร้านริมท่าเรือ">The old port town, its markets and harbour-side shops.</p></div></div><div class="map reveal"><img src="img/vicpark.webp" alt="Victoria Park" loading="lazy"><span class="badge coral" data-th="Perth Pass">Perth Pass</span><div class="t"><h3>Victoria Park</h3><p data-th="บ้านเกิดของ Kip ถนนร้านอาหาร และบ้านหลังเล็กของครอบครัว">Kip's hometown: the café strip and the family's little house.</p></div></div></div><p class="also" data-th="Perth Pass คือแผนที่เสริมแบบเสียเงินที่กำลังจะมา ส่วนทริปรอบรัฐ WA อยู่ในแผนถัดไป">Perth Pass maps are a paid add-on on the way. Road trips round WA are planned next.</p></div></section>
 <section id="barista" class="band-warm"><div class="wrap">
   <div class="feat rev">
     <div class="media reveal"><div class="phone"><img src="img/kip-portrait.webp" alt="Kip the Barista on a phone" loading="lazy"></div></div>
@@ -248,7 +328,8 @@ footer a{color:var(--mute);text-decoration:none}footer a:hover{color:var(--ink)}
         <div class="stat"><b>2</b><span data-th="สาขาในเดโม">Cafés in the demo</span></div>
         <div class="stat"><b>9:16</b><span data-th="เล่นมือเดียว">One-hand play</span></div>
       </div>
-      <div class="btns"><a class="btn btn-sun" href="https://kip-the-barista.netlify.app" target="_blank" rel="noopener" data-th="เล่นเดโมฟรี ↗">Play the free demo ↗</a></div>
+      <div class="btns"><a class="btn btn-sun" href="https://kip-the-barista.netlify.app" target="_blank" rel="noopener" data-th="เล่นเดโมฟรี ↗">Play the free demo ↗</a><a class="btn btn-ghost" href="https://payhip.com/b/Ul6GD" target="_blank" rel="noopener" data-th="🛒 ซื้อเกมเต็ม ↗">🛒 Buy the full game ↗</a></div>
+      <p style="font-size:13px;margin-top:14px" data-th="ซื้อผ่าน Payhip แล้วจะได้คีย์ไว้ปลดล็อกเกมเต็มในหน้าเกม">Bought through Payhip: you get a key that unlocks the full game on the game page.</p>
     </div>
   </div>
 </div></section>
@@ -275,7 +356,7 @@ footer a{color:var(--mute);text-decoration:none}footer a:hover{color:var(--ink)}
 <section id="faq"><div class="wrap faq">
   <div><div class="eyebrow">FAQ</div><h2 data-th="ก่อนเข้าเกาะ">Before you visit the island</h2></div>
   <div>
-    <details><summary data-th="เล่นฟรีไหม">Is it free?</summary><p data-th="ฟรีครับ Quokka Cafe and Friends เปิดให้เล่นฟรีช่วงทดลอง Kip the Barista มีเดโมฟรี 2 สาขา และวิทยุฟังฟรีเสมอ">Yes. Quokka Cafe and Friends is free during the soft opening, Kip the Barista has a free two-café demo, and the radio is always free.</p></details>
+    <details><summary data-th="เล่นฟรีไหม">Is it free?</summary><p data-th="ฟรีครับ Quokka Cafe and Friends เปิดให้เล่นฟรีช่วงทดลอง Kip the Barista มีเดโมฟรี 2 สาขา (เกมเต็มซื้อครั้งเดียว) และวิทยุฟังฟรีเสมอ">Yes. Quokka Cafe and Friends is free during the soft opening, Kip the Barista has a free two-café demo (the full game is a one-off purchase), and the radio is always free.</p></details>
     <details><summary data-th="เล่นบนอะไรได้บ้าง">What can I play on?</summary><p data-th="เล่นในเบราว์เซอร์ได้ทั้งมือถือ แท็บเล็ต และคอม ไม่ต้องติดตั้ง Kip the Barista ออกแบบมาให้เล่นบนมือถือแนวตั้ง">Any modern browser on a phone, tablet or computer, nothing to install. Kip the Barista is made for a phone held upright.</p></details>
     <details><summary data-th="เซฟเกมเก็บไว้ที่ไหน">Where is my game saved?</summary><p data-th="เกมเซฟไว้ในเครื่องของคุณ และย้ายเซฟไปเครื่องอื่นได้จากเมนูในเกม">On your own device. You can move your save to another device from the game menu.</p></details>
     <details><summary data-th="เหมาะกับเด็กไหม">Is it OK for kids?</summary><p data-th="เหมาะครับ ไม่มีความรุนแรง ไม่มีแชตกับคนแปลกหน้า และไม่มีโฆษณา">Yes. No violence, no chat with strangers and no ads.</p></details>
@@ -300,7 +381,7 @@ footer a{color:var(--mute);text-decoration:none}footer a:hover{color:var(--ink)}
 
 <footer><div class="wrap">
   <div>© 2026 Quokka Cafe World · <span data-th="สร้างที่ Perth, เวสเทิร์นออสเตรเลีย">Made in Perth, Western Australia</span> · Paul Perth AI Lab</div>
-  <nav><a href="https://namchasang.github.io/quokka-cafe/" target="_blank" rel="noopener">Quokka Cafe and Friends</a><a href="https://kip-the-barista.netlify.app" target="_blank" rel="noopener">Kip the Barista</a><a href="#radio">Radio</a><a href="https://www.youtube.com/@QuokkaCafeRadio" target="_blank" rel="noopener">YouTube</a></nav>
+  <nav><a href="https://namchasang.github.io/quokka-cafe/" target="_blank" rel="noopener">Quokka Cafe and Friends</a><a href="https://kip-the-barista.netlify.app" target="_blank" rel="noopener">Kip the Barista</a><a href="https://payhip.com/b/Ul6GD" target="_blank" rel="noopener" data-th="ซื้อ Kip the Barista">Buy Kip the Barista</a><a href="#radio">Radio</a><a href="https://www.youtube.com/@QuokkaCafeRadio" target="_blank" rel="noopener">YouTube</a></nav>
 </div></footer>
 
 <script src="radio.js"></script>
